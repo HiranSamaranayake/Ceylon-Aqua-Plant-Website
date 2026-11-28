@@ -174,7 +174,7 @@ export default async function PlantDetailPage({ params }: PlantDetailProps) {
 
           {/* Left Column: Plant Photography with Smooth Hover Zoom */}
           <div className="lg:col-span-6 space-y-4">
-            <div className="group relative aspect-[4/3] rounded-3xl overflow-hidden bg-white border border-[#34C759]/25 shadow-card hover:shadow-card-hover flex items-center justify-center transition-shadow duration-300">
+            <div className="group relative aspect-[4/3] rounded-3xl overflow-hidden bg-white border-2 border-[#34C759]/40 shadow-md hover:shadow-xl hover:border-[#0B7A0B] flex items-center justify-center transition-all duration-300 ease-out">
               <SafeImage
                 src={plant.main_image_url}
                 alt={`${plant.name} - Ceylon Aquatic Plants Specimen`}
@@ -185,7 +185,7 @@ export default async function PlantDetailPage({ params }: PlantDetailProps) {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className={`${
                   isContained ? "object-contain p-4" : "object-cover"
-                } group-hover:scale-105 transition-transform duration-300 ease-out`}
+                } group-hover:scale-108 transition-transform duration-300 ease-out`}
               />
               {plant.category && (
                 <div className="absolute top-4 left-4 z-10 pointer-events-none">
@@ -197,7 +197,7 @@ export default async function PlantDetailPage({ params }: PlantDetailProps) {
             </div>
 
             {/* Quality Assurance Strip */}
-            <div className="p-4 rounded-2xl bg-[#F0FDF4] border border-[#34C759]/30 flex items-center justify-between text-xs text-[#0A2D5B]">
+            <div className="p-4 rounded-2xl bg-[#F0FDF4] border-2 border-[#34C759]/40 flex items-center justify-between text-xs text-[#0A2D5B] shadow-xs">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#0B7A0B]" />
                 <span className="font-bold">Ceylon Certified Nursery Cultivation</span>
@@ -223,7 +223,7 @@ export default async function PlantDetailPage({ params }: PlantDetailProps) {
             </div>
 
             {/* Quick Specs Grid */}
-            <div className="p-6 rounded-2xl bg-white border border-[#34C759]/25 shadow-xs">
+            <div className="p-6 rounded-2xl bg-white border-2 border-[#34C759]/40 shadow-md hover:shadow-lg transition-all duration-300 ease-out">
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
                 {plant.placement && (
                   <div className="space-y-1">
@@ -312,7 +312,7 @@ export default async function PlantDetailPage({ params }: PlantDetailProps) {
             <h2 className="text-lg sm:text-2xl font-bold text-[#0A2D5B] font-display">
               Comprehensive Botanical Description
             </h2>
-            <div className="prose prose-emerald text-xs sm:text-sm md:text-base text-[#6B7280] leading-relaxed whitespace-pre-line bg-white p-4 sm:p-6 md:p-8 rounded-2xl border border-[#34C759]/20 shadow-xs">
+            <div className="prose prose-emerald text-xs sm:text-sm md:text-base text-[#6B7280] leading-relaxed whitespace-pre-line bg-white p-4 sm:p-6 md:p-8 rounded-2xl border-2 border-[#34C759]/35 shadow-md">
               {plant.full_description}
             </div>
           </div>
@@ -321,7 +321,7 @@ export default async function PlantDetailPage({ params }: PlantDetailProps) {
             <h2 className="text-lg sm:text-2xl font-bold text-[#0A2D5B] font-display">
               Aquarium Care & Maintenance
             </h2>
-            <div className="bg-white p-4 sm:p-6 md:p-8 rounded-2xl border border-[#34C759]/20 shadow-xs space-y-4">
+            <div className="bg-white p-4 sm:p-6 md:p-8 rounded-2xl border-2 border-[#34C759]/35 shadow-md space-y-4">
               <p className="text-xs sm:text-sm text-[#6B7280] leading-relaxed">
                 {plant.care_instructions || "Acclimatize gradually to your aquarium's temperature and lighting. Ensure adequate water circulation and maintain stable macro/micronutrient levels."}
               </p>

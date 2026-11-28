@@ -61,7 +61,7 @@ export default async function ContactPage({
 
             {/* Left Column: Direct Contact Details & Working Hours */}
             <div className="lg:col-span-5 space-y-6 sm:space-y-8">
-              <div className="bg-white rounded-2xl p-4 xs:p-6 sm:p-8 border border-[#34C759]/25 shadow-xs space-y-5 sm:space-y-6">
+              <div className="bg-white rounded-2xl p-4 xs:p-6 sm:p-8 border-2 border-[#34C759]/40 shadow-md hover:shadow-xl hover:border-[#0B7A0B] transition-all duration-300 ease-out space-y-5 sm:space-y-6">
                 <h2 className="text-xl font-bold text-[#0A2D5B] font-display border-b border-[#E5E7EB] pb-4">
                   Official Business Channels
                 </h2>
@@ -157,7 +157,7 @@ export default async function ContactPage({
               </div>
 
               {/* Social Media Links Card */}
-              <div className="bg-[#F8FAFC] rounded-2xl p-6 border border-[#E5E7EB] space-y-3">
+              <div className="bg-[#F8FAFC] rounded-2xl p-6 border-2 border-[#34C759]/30 hover:border-[#34C759]/60 shadow-md hover:shadow-lg transition-all duration-300 ease-out space-y-3">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[#0A2D5B]">
                   Connect Across Networks
                 </h3>
@@ -220,7 +220,7 @@ export default async function ContactPage({
 
           {/* Embedded Map Section */}
           {settings.map_embed_url && (
-            <div className="mt-16 bg-white rounded-3xl overflow-hidden border border-[#E5E7EB] shadow-xs">
+            <div className="mt-16 bg-white rounded-3xl overflow-hidden border-2 border-[#0E7CDB]/35 hover:border-[#0E7CDB] shadow-md hover:shadow-xl transition-all duration-300 ease-out">
               <div className="p-5 border-b border-[#E5E7EB] flex items-center justify-between">
                 <div>
                   <h3 className="text-base font-bold text-[#0A2D5B] font-display">
@@ -245,7 +245,7 @@ export default async function ContactPage({
               </div>
             </div>
           )}
-          </div>
+        </div>
       </section>
     </div>
   );

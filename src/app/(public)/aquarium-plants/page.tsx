@@ -67,11 +67,10 @@ export default async function AquariumPlantsPage({
           <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-[#34C759]/25 flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0">
             <Link
               href="/aquarium-plants"
-              className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all shrink-0 min-h-[38px] flex items-center ${
-                !selectedCat
-                  ? "bg-[#0B7A0B] text-white shadow-xs"
-                  : "bg-white text-[#0A2D5B] hover:bg-[#F0FDF4] hover:text-[#0B7A0B] border border-[#34C759]/25 shadow-2xs"
-              }`}
+              className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all shrink-0 min-h-[38px] flex items-center ${!selectedCat
+                ? "bg-[#0B7A0B] text-white shadow-xs"
+                : "bg-white text-[#0A2D5B] hover:bg-[#F0FDF4] hover:text-[#0B7A0B] border border-[#34C759]/25 shadow-2xs"
+                }`}
             >
               All Plants ({allPlants.length})
             </Link>
@@ -91,16 +90,16 @@ export default async function AquariumPlantsPage({
       {/* Main Grid Section */}
       <section className="bg-[#F0FDF4]/50 border-t border-[#34C759]/15 py-8 sm:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-6 sm:mb-8">
-          <p className="text-xs sm:text-sm text-[#6B7280] font-medium">
-            Showing <span className="font-bold text-[#0A2D5B]">{filteredPlants.length}</span> botanical specimens
-          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-6 sm:mb-8">
+            <p className="text-xs sm:text-sm text-[#6B7280] font-medium">
+              Showing <span className="font-bold text-[#0A2D5B]">{filteredPlants.length}</span> botanical specimens
+            </p>
 
-          <div className="flex items-center gap-2 text-xs text-[#6B7280]">
-            <Filter className="w-4 h-4 text-[#0B7A0B] shrink-0" />
-            <span className="line-clamp-1">Select a category above or browse varieties below.</span>
+            <div className="flex items-center gap-2 text-xs text-[#6B7280]">
+              <Filter className="w-4 h-4 text-[#0B7A0B] shrink-0" />
+              <span className="line-clamp-1">Select a category above or browse varieties below.</span>
+            </div>
           </div>
-        </div>
 
         {filteredPlants.length === 0 ? (
           <div className="text-center py-16 sm:py-20 bg-[#F8FAFC] rounded-2xl border border-[#E5E7EB] p-6 sm:p-8">
@@ -120,7 +119,11 @@ export default async function AquariumPlantsPage({
           <StaggerContainer className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 xs:gap-4 sm:gap-6 lg:gap-8">
             {filteredPlants.map((plant) => (
               <StaggerItem key={plant.id}>
-                <PlantCard plant={plant} />
+                <PlantCard
+                  plant={plant}
+                  showCategoryBadge={!selectedCat}
+                  showFeaturedBadge={!selectedCat}
+                />
               </StaggerItem>
             ))}
           </StaggerContainer>

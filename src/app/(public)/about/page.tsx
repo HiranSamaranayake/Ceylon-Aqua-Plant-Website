@@ -68,12 +68,12 @@ export default async function AboutPage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-3 sm:pt-4">
-              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#34C759]/25 shadow-xs">
+              <div className="p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#34C759]/40 shadow-md hover:shadow-xl hover:border-[#0B7A0B] hover:-translate-y-1.5 transition-all duration-300 ease-out motion-reduce:transform-none">
                 <Sun className="w-5 h-5 text-[#F7C600] mb-2" />
                 <h4 className="text-xs sm:text-sm font-bold text-[#0A2D5B]">Natural Photoperiod</h4>
                 <p className="text-xs text-[#6B7280] mt-1 leading-relaxed">Year-round equatorial sunlight powering robust photosynthesis.</p>
               </div>
-              <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#34C759]/25 shadow-xs">
+              <div className="p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#34C759]/40 shadow-md hover:shadow-xl hover:border-[#0B7A0B] hover:-translate-y-1.5 transition-all duration-300 ease-out motion-reduce:transform-none">
                 <Droplets className="w-5 h-5 text-[#0B7A0B] mb-2" />
                 <h4 className="text-xs sm:text-sm font-bold text-[#0A2D5B]">Spring Water Flow</h4>
                 <p className="text-xs text-[#6B7280] mt-1 leading-relaxed">Pure low-TDS water supporting sensitive botanical varieties.</p>
@@ -83,24 +83,24 @@ export default async function AboutPage() {
 
           {/* Right Imagery with Smooth Hover Zoom */}
           <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
-            <div className="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover border-2 border-white mt-4 sm:mt-8 bg-white transition-shadow duration-300">
+            <div className="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md hover:shadow-xl border-2 border-[#34C759]/40 hover:border-[#0B7A0B] hover:-translate-y-1.5 mt-4 sm:mt-8 bg-white transition-all duration-300 ease-out motion-reduce:transform-none">
               <SafeImage
                 src="/images/garden-pond-plants/water-mimosa-neptunia-oleracea.jpg"
                 alt="Aquatic plant propagation basin"
                 fallbackText="Aquatic plant propagation basin"
                 fill
                 sizes="(max-width: 1024px) 50vw, 25vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-300 ease-out"
+                className="object-cover group-hover:scale-108 transition-transform duration-300 ease-out"
               />
             </div>
-            <div className="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-card hover:shadow-card-hover border-2 border-white -mt-2 sm:-mt-4 bg-white transition-shadow duration-300">
+            <div className="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md hover:shadow-xl border-2 border-[#34C759]/40 hover:border-[#0B7A0B] hover:-translate-y-1.5 -mt-2 sm:-mt-4 bg-white transition-all duration-300 ease-out motion-reduce:transform-none">
               <SafeImage
                 src="/images/tissue-culture/tissue-culture-category.jpg"
                 alt="Sterile tissue culture laboratory container"
                 fallbackText="Sterile tissue culture container"
                 fill
                 sizes="(max-width: 1024px) 50vw, 25vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-300 ease-out"
+                className="object-cover group-hover:scale-108 transition-transform duration-300 ease-out"
               />
             </div>
           </div>
@@ -115,7 +115,7 @@ export default async function AboutPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">
             
             {/* Vision Card */}
-            <div className="p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-white border border-[#0E7CDB]/20 shadow-xs space-y-3 sm:space-y-4">
+            <div className="p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-white border-2 border-[#0E7CDB]/35 shadow-md hover:shadow-xl hover:border-[#0E7CDB] hover:-translate-y-1.5 transition-all duration-300 ease-out motion-reduce:transform-none space-y-3 sm:space-y-4">
               <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#F0FDF4] text-[#0B7A0B] border border-[#34C759]/25 flex items-center justify-center">
                 <Compass className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
@@ -128,7 +128,7 @@ export default async function AboutPage() {
             </div>
 
             {/* Mission Card */}
-            <div className="p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-white border border-[#0E7CDB]/20 shadow-xs space-y-3 sm:space-y-4">
+            <div className="p-6 sm:p-8 md:p-10 rounded-2xl sm:rounded-3xl bg-white border-2 border-[#0E7CDB]/35 shadow-md hover:shadow-xl hover:border-[#0E7CDB] hover:-translate-y-1.5 transition-all duration-300 ease-out motion-reduce:transform-none space-y-3 sm:space-y-4">
               <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#F0FDF4] text-[#0B7A0B] border border-[#34C759]/25 flex items-center justify-center">
                 <Target className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
@@ -160,7 +160,7 @@ export default async function AboutPage() {
           {settings.core_values.map((val, idx) => (
             <div
               key={idx}
-              className="p-5 sm:p-6 rounded-2xl bg-white border border-[#34C759]/25 shadow-xs flex flex-col justify-between hover:border-[#0B7A0B] hover:shadow-md transition-all duration-300"
+              className="p-5 sm:p-6 rounded-2xl bg-white border-2 border-[#34C759]/40 shadow-md hover:shadow-xl hover:border-[#0B7A0B] hover:-translate-y-2 hover:scale-[1.015] transition-all duration-300 ease-out flex flex-col justify-between motion-reduce:transform-none"
             >
               <div>
                 <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#EFF6FF] text-[#0B7A0B] border border-[#34C759]/25 flex items-center justify-center font-bold text-sm mb-3 sm:mb-4">
@@ -199,7 +199,7 @@ export default async function AboutPage() {
               {documents.map((doc) => (
                 <div
                   key={doc.id}
-                  className="p-5 sm:p-6 rounded-2xl bg-white border border-[#0E7CDB]/20 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                  className="p-5 sm:p-6 rounded-2xl bg-white border-2 border-[#0E7CDB]/35 shadow-md hover:shadow-xl hover:border-[#0E7CDB] hover:-translate-y-1.5 transition-all duration-300 ease-out flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 motion-reduce:transform-none"
                 >
                   <div className="flex items-start gap-4">
                     <div className="p-3 rounded-xl bg-[#F0FDF4] text-[#0B7A0B] border border-[#34C759]/25 shrink-0">

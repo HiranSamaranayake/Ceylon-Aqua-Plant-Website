@@ -128,7 +128,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
               </div>
 
               <div className="lg:col-span-4 hidden lg:block">
-                <div className="group relative aspect-[4/3] rounded-2xl overflow-hidden border-2 border-white shadow-card hover:shadow-card-hover bg-white flex items-center justify-center transition-shadow duration-300">
+                <div className="group relative aspect-[4/3] rounded-2xl overflow-hidden border-2 border-[#34C759]/40 hover:border-[#0B7A0B] shadow-md hover:shadow-xl bg-white flex items-center justify-center transition-all duration-300 ease-out">
                   <SafeImage
                     src={category.image_url}
                     alt={category.name}
@@ -137,7 +137,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                     fill
                     className={`${
                       isContained ? "object-contain p-3" : "object-cover"
-                    } group-hover:scale-105 transition-transform duration-300 ease-out`}
+                    } group-hover:scale-108 transition-transform duration-300 ease-out`}
                   />
                 </div>
               </div>
@@ -204,7 +204,11 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
           <StaggerContainer className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 xs:gap-4 sm:gap-6 lg:gap-8">
             {plants.map((plant) => (
               <StaggerItem key={plant.id}>
-                <PlantCard plant={plant} />
+                <PlantCard
+                  plant={plant}
+                  showCategoryBadge={false}
+                  showFeaturedBadge={false}
+                />
               </StaggerItem>
             ))}
           </StaggerContainer>

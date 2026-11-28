@@ -180,7 +180,7 @@ export default async function HomePage() {
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 pt-3 sm:pt-4">
-                  <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#0E7CDB]/20 shadow-xs">
+                  <div className="p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#0E7CDB]/35 shadow-md hover:shadow-xl hover:border-[#0E7CDB] hover:-translate-y-1.5 transition-all duration-300 ease-out motion-reduce:transform-none">
                     <h4 className="text-xs sm:text-sm font-bold text-[#0A2D5B] flex items-center gap-2">
                       <Sun className="w-4 h-4 text-[#F7C600] shrink-0" />
                       <span>Natural Photoperiod</span>
@@ -190,7 +190,7 @@ export default async function HomePage() {
                     </p>
                   </div>
 
-                  <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#0E7CDB]/20 shadow-xs">
+                  <div className="p-4 sm:p-5 rounded-2xl bg-white border-2 border-[#0E7CDB]/35 shadow-md hover:shadow-xl hover:border-[#0E7CDB] hover:-translate-y-1.5 transition-all duration-300 ease-out motion-reduce:transform-none">
                     <h4 className="text-xs sm:text-sm font-bold text-[#0A2D5B] flex items-center gap-2">
                       <ShieldCheck className="w-4 h-4 text-[#0B7A0B] shrink-0" />
                       <span>Controlled Quarantine</span>
@@ -284,7 +284,7 @@ export default async function HomePage() {
             {settings.core_values.map((val, idx) => (
               <StaggerItem key={idx}>
                 <div
-                  className="bg-[#085808] rounded-2xl p-5 sm:p-6 border border-[#34C759]/40 flex flex-col justify-between hover:border-[#F7C600]/80 hover:-translate-y-1 transition-all duration-300 h-full"
+                  className="bg-[#085808] rounded-2xl p-5 sm:p-6 border-2 border-[#34C759]/50 shadow-md hover:shadow-xl hover:border-[#F7C600] hover:-translate-y-2 hover:scale-[1.02] transition-all duration-300 ease-out h-full flex flex-col justify-between motion-reduce:transform-none"
                 >
                   <div>
                     <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#0B7A0B] text-[#F7C600] border border-[#34C759]/40 flex items-center justify-center font-bold text-sm mb-3 sm:mb-4">
@@ -337,14 +337,14 @@ export default async function HomePage() {
                 </div>
 
                 <div className="lg:col-span-7">
-                  <div className="group relative aspect-video rounded-2xl sm:rounded-3xl overflow-hidden bg-white border-2 border-[#0E7CDB]/25 shadow-card hover:shadow-card-hover transition-shadow duration-300">
+                  <div className="group relative aspect-video rounded-2xl sm:rounded-3xl overflow-hidden bg-white border-2 border-[#0E7CDB]/40 shadow-lg hover:shadow-2xl hover:border-[#0E7CDB] transition-all duration-300 ease-out">
                     <SafeImage
                       src={featuredVideo.thumbnail_url || "/images/plants-bunch/plants-bunch-category.jpg"}
                       alt={featuredVideo.title}
                       fallbackText={featuredVideo.title}
                       fallbackSrc="/images/plants-bunch/plants-bunch-category.jpg"
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300 ease-out"
+                      className="object-cover group-hover:scale-108 transition-transform duration-300 ease-out"
                     />
                     <div className="absolute inset-0 bg-black/25 flex items-center justify-center">
                       <Link
@@ -370,7 +370,7 @@ export default async function HomePage() {
       <section className="py-12 sm:py-16 md:py-20 bg-[#F0FDF4] border-t border-[#34C759]/20">
         <div className="max-w-5xl mx-auto px-4">
           <FadeIn direction="up">
-            <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-14 border border-[#34C759]/30 text-center shadow-card space-y-4 sm:space-y-6">
+            <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-14 border-2 border-[#34C759]/40 text-center shadow-xl hover:shadow-2xl hover:border-[#0B7A0B] transition-all duration-300 ease-out space-y-4 sm:space-y-6">
               <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#EFF6FF] text-[#0B7A0B] border border-[#34C759]/25 flex items-center justify-center mx-auto shadow-xs">
                 <Leaf className="w-6 h-6 sm:w-7 sm:h-7" />
               </div>

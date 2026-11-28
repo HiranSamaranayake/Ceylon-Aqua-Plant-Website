@@ -82,9 +82,9 @@ export default function VideoPlayerView({ videos }: VideoPlayerViewProps) {
                     setActiveVideo(vid);
                     window.scrollTo({ top: 300, behavior: "smooth" });
                   }}
-                  className={`group rounded-2xl overflow-hidden bg-white border cursor-pointer transition-all duration-300 ease-out flex flex-col hover:-translate-y-1.5 motion-reduce:transform-none ${isSelected
-                    ? "border-[#0E7CDB] ring-2 ring-[#0E7CDB]/30 shadow-md"
-                    : "border-[#0E7CDB]/20 hover:border-[#0E7CDB] shadow-xs hover:shadow-card-hover"
+                  className={`group rounded-2xl overflow-hidden bg-white border-2 cursor-pointer transition-all duration-300 ease-out flex flex-col hover:-translate-y-2 hover:scale-[1.015] motion-reduce:transform-none ${isSelected
+                    ? "border-[#0E7CDB] ring-2 ring-[#0E7CDB]/30 shadow-lg"
+                    : "border-[#0E7CDB]/35 hover:border-[#0E7CDB] shadow-md hover:shadow-xl"
                     }`}
                 >
                   <div className="relative aspect-video w-full overflow-hidden bg-[#F8FAFC]">
@@ -94,7 +94,7 @@ export default function VideoPlayerView({ videos }: VideoPlayerViewProps) {
                       fallbackText={vid.title}
                       fallbackSrc="/images/plants-bunch/plants-bunch-category.jpg"
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300 ease-out"
+                      className="object-cover group-hover:scale-108 transition-transform duration-300 ease-out motion-reduce:transform-none"
                     />
                     <div className="absolute inset-0 bg-black/30 flex items-center justify-center group-hover:bg-black/20 transition-colors">
                       <div className="w-12 h-12 rounded-full bg-[#F7C600] hover:bg-[#E5B700] text-[#0A2D5B] flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">

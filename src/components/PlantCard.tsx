@@ -6,9 +6,15 @@ import SafeImage from "@/components/SafeImage";
 
 interface PlantCardProps {
   plant: Plant;
+  showCategoryBadge?: boolean;
+  showFeaturedBadge?: boolean;
 }
 
-export default function PlantCard({ plant }: PlantCardProps) {
+export default function PlantCard({
+  plant,
+  showCategoryBadge = true,
+  showFeaturedBadge = true,
+}: PlantCardProps) {
   const isCupOrPotted =
     plant.main_image_url?.includes("tissue-culture") ||
     plant.category?.slug === "tissue-culture" ||
@@ -22,7 +28,7 @@ export default function PlantCard({ plant }: PlantCardProps) {
     plant.category?.slug === "terrarium-plants";
 
   return (
-    <div className="group bg-white rounded-2xl overflow-hidden border border-[#34C759]/25 shadow-xs hover:shadow-card-hover hover:border-[#0B7A0B] hover:-translate-y-1.5 transition-all duration-300 ease-out flex flex-col h-full motion-reduce:transform-none">
+    <div className="group bg-white rounded-2xl overflow-hidden border-2 border-[#34C759]/40 shadow-md hover:shadow-xl hover:border-[#0B7A0B] hover:-translate-y-2 hover:scale-[1.015] transition-all duration-300 ease-out flex flex-col h-full motion-reduce:transform-none">
       {/* Plant Image Container */}
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EFF6FF]/40 flex items-center justify-center">
         <SafeImage
@@ -34,11 +40,11 @@ export default function PlantCard({ plant }: PlantCardProps) {
           sizes="(max-width: 480px) 50vw, (max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
           className={`${
             isCupOrPotted ? "object-contain p-2.5" : "object-cover"
-          } group-hover:scale-105 transition-transform duration-300 ease-out motion-reduce:transform-none`}
+          } group-hover:scale-108 transition-transform duration-300 ease-out motion-reduce:transform-none`}
         />
 
         {/* Category Badge */}
-        {plant.category && (
+        {showCategoryBadge && plant.category && (
           <div className="absolute top-3 left-3 z-10 pointer-events-none">
             <span className="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#F0FDF4]/95 backdrop-blur-xs text-[#0B7A0B] border border-[#34C759]/30 shadow-xs">
               {plant.category.name}
@@ -47,7 +53,7 @@ export default function PlantCard({ plant }: PlantCardProps) {
         )}
 
         {/* Featured Tag */}
-        {plant.is_featured && (
+        {showFeaturedBadge && plant.is_featured && (
           <div className="absolute top-3 right-3 z-10 pointer-events-none">
             <span className="inline-block px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#F7C600] text-[#0A2D5B] shadow-xs">
               Featured
