@@ -1,12 +1,10 @@
 import React from "react";
-import { getWebsiteSettings, getDocuments } from "@/lib/data-service";
+import { getWebsiteSettings } from "@/lib/data-service";
 import SafeImage from "@/components/SafeImage";
 import { 
   Building2, 
   Target, 
   Compass, 
-  FileText, 
-  Download, 
   Sun, 
   Droplets 
 } from "lucide-react";
@@ -23,10 +21,7 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 export default async function AboutPage() {
-  const [settings, documents] = await Promise.all([
-    getWebsiteSettings(),
-    getDocuments({ publishedOnly: true }),
-  ]);
+  const settings = await getWebsiteSettings();
 
   return (
     <div className="bg-[#F8FAFC] min-h-screen">
@@ -178,64 +173,6 @@ export default async function AboutPage() {
         </div>
         </div>
       </section>
-
-      {/* Section 4: Approved PDF Documentation & Downloads - Light Blue (#EFF6FF) */}
-      {documents.length > 0 && (
-        <section className="py-12 sm:py-16 md:py-20 bg-[#EFF6FF]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="max-w-3xl mb-8 sm:mb-12">
-              <span className="text-xs font-bold text-[#0B7A0B] uppercase tracking-widest">
-                Official Literature & Guides
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0A2D5B] mt-1 font-display">
-                Download Catalogues & Guides
-              </h2>
-              <p className="text-xs sm:text-sm text-[#6B7280] mt-2 leading-relaxed">
-                Access official PDF literature including our complete species catalogue, care standards, and packaging specifications.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-              {documents.map((doc) => (
-                <div
-                  key={doc.id}
-                  className="p-5 sm:p-6 rounded-2xl bg-white border-2 border-[#0E7CDB]/35 shadow-md hover:shadow-xl hover:border-[#0E7CDB] hover:-translate-y-1.5 transition-all duration-300 ease-out flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 motion-reduce:transform-none"
-                >
-                  <div className="flex items-start gap-4">
-                    <div className="p-3 rounded-xl bg-[#F0FDF4] text-[#0B7A0B] border border-[#34C759]/25 shrink-0">
-                      <FileText className="w-6 h-6" />
-                    </div>
-                    <div>
-                      <h4 className="text-sm sm:text-base font-bold text-[#0A2D5B] font-display">
-                        {doc.title}
-                      </h4>
-                      {doc.description && (
-                        <p className="text-xs text-[#6B7280] mt-1 max-w-md leading-relaxed">
-                          {doc.description}
-                        </p>
-                      )}
-                      <span className="inline-block mt-2 text-[11px] font-bold text-[#0B7A0B]">
-                        Format: PDF {doc.file_size ? `• ${doc.file_size}` : ""}
-                      </span>
-                    </div>
-                  </div>
-
-                  <a
-                    href={doc.file_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold bg-[#F7C600] hover:bg-[#E5B700] text-[#0A2D5B] shrink-0 shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 border border-transparent min-h-[44px]"
-                  >
-                    <Download className="w-3.5 h-3.5 text-[#0A2D5B]" />
-                    <span>Download PDF</span>
-                  </a>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
     </div>
   );
 }

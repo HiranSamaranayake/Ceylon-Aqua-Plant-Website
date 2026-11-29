@@ -1617,8 +1617,8 @@ const initialSettings: WebsiteSettings = {
   email: "Ceylonaquaplants@yahoo.com",
   address: "No: 36/24, Sampath Pedesa, Lionel Jayasinghe Mawatha, Godagama, Homagama, Colombo , Srilanka",
   map_embed_url: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.2721869871183!2d80.0368176!3d6.859114!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2524cefa2cf93%3A0x1cecfffdbf82a3f9!2sCeylon%20Aqua%20Plants%20(%20Aquarium%20Plants%20Export%20Company%20)!5e0!3m2!1sen!2slk!4v1700000000000!5m2!1sen!2slk",
-  facebook_url: "https://facebook.com/ceylonaquaticplants",
-  instagram_url: "https://instagram.com/ceylonaquaticplants",
+  facebook_url: "https://www.facebook.com/share/193MN65SYH/",
+  instagram_url: "https://www.instagram.com/ceylonaquaplants?dmpr=MXN4amhxZXgycWRwbA==",
   youtube_url: "https://youtube.com/@ceylonaquaticplants",
   linkedin_url: "https://linkedin.com/company/ceylonaquaticplants",
   hero_title: "Pure Tropical Aquatic Plants from the Heart of Ceylon",
@@ -2061,6 +2061,12 @@ export async function getWebsiteSettings(): Promise<WebsiteSettings> {
     if (result.tagline.toLowerCase().replace(/[^a-z]/g, "") === "puretropicalaquaticplantsfromtheheartofceylon") {
       result.tagline = "Pure Tropical Aquatic Plants from the Heart of Ceylon";
     }
+  }
+  if (!result.facebook_url || result.facebook_url.includes("ceylonaquaticplants")) {
+    result.facebook_url = "https://www.facebook.com/share/193MN65SYH/";
+  }
+  if (!result.instagram_url || result.instagram_url.includes("ceylonaquaticplants")) {
+    result.instagram_url = "https://www.instagram.com/ceylonaquaplants?dmpr=MXN4amhxZXgycWRwbA==";
   }
   return result;
 }

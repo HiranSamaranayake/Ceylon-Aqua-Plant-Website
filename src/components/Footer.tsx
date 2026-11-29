@@ -89,19 +89,19 @@ export default function Footer() {
             </p>
             <div className="flex items-center gap-3 pt-2">
               <a
-                href="https://facebook.com/ceylonaquaticplants"
+                href="https://www.facebook.com/share/193MN65SYH/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-xl bg-[#085808] border border-[#34C759]/40 text-white hover:bg-[#F7C600] hover:text-[#0A2D5B] flex items-center justify-center transition-colors min-h-[40px] min-w-[40px]"
+                className="w-10 h-10 rounded-xl bg-[#1877F2] text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all duration-300 ease-out min-h-[40px] min-w-[40px]"
                 aria-label="Facebook"
               >
-                <Facebook className="w-4 h-4" />
+                <Facebook className="w-4 h-4" fill="currentColor" />
               </a>
               <a
-                href="https://instagram.com/ceylonaquaticplants"
+                href="https://www.instagram.com/ceylonaquaplants?dmpr=MXN4amhxZXgycWRwbA=="
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-xl bg-[#085808] border border-[#34C759]/40 text-white hover:bg-[#F7C600] hover:text-[#0A2D5B] flex items-center justify-center transition-colors min-h-[40px] min-w-[40px]"
+                className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all duration-300 ease-out min-h-[40px] min-w-[40px]"
                 aria-label="Instagram"
               >
                 <Instagram className="w-4 h-4" />
@@ -110,7 +110,7 @@ export default function Footer() {
                 href="https://youtube.com/@ceylonaquaticplants"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-xl bg-[#085808] border border-[#34C759]/40 text-white hover:bg-[#F7C600] hover:text-[#0A2D5B] flex items-center justify-center transition-colors min-h-[40px] min-w-[40px]"
+                className="w-10 h-10 rounded-xl bg-[#FF0000] text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all duration-300 ease-out min-h-[40px] min-w-[40px]"
                 aria-label="YouTube"
               >
                 <Youtube className="w-4 h-4" />
@@ -119,10 +119,10 @@ export default function Footer() {
                 href="https://linkedin.com/company/ceylonaquaticplants"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-xl bg-[#085808] border border-[#34C759]/40 text-white hover:bg-[#F7C600] hover:text-[#0A2D5B] flex items-center justify-center transition-colors min-h-[40px] min-w-[40px]"
+                className="w-10 h-10 rounded-xl bg-[#0A66C2] text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all duration-300 ease-out min-h-[40px] min-w-[40px]"
                 aria-label="LinkedIn"
               >
-                <Linkedin className="w-4 h-4" />
+                <Linkedin className="w-4 h-4" fill="currentColor" />
               </a>
             </div>
           </div>

@@ -165,21 +165,21 @@ export default async function ContactPage({
                 <p className="text-xs text-[#6B7280]">
                   Follow our official accounts for recent nursery harvest updates and new aquatic varieties.
                 </p>
-                <div className="flex items-center gap-2.5 pt-2">
+                <div className="flex items-center gap-3 pt-2">
                   <a
-                    href={settings.facebook_url || "https://facebook.com/ceylonaquaticplants"}
+                    href={settings.facebook_url || "https://www.facebook.com/share/193MN65SYH/"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-xl bg-white border border-[#E5E7EB] flex items-center justify-center text-[#0B7A0B] hover:bg-[#0B7A0B] hover:text-white transition-colors"
+                    className="w-10 h-10 rounded-xl bg-[#1877F2] text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all duration-300 ease-out min-h-[40px] min-w-[40px]"
                     aria-label="Facebook"
                   >
-                    <Facebook className="w-4 h-4" />
+                    <Facebook className="w-4 h-4" fill="currentColor" />
                   </a>
                   <a
-                    href={settings.instagram_url || "https://instagram.com/ceylonaquaticplants"}
+                    href={settings.instagram_url || "https://www.instagram.com/ceylonaquaplants?dmpr=MXN4amhxZXgycWRwbA=="}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-xl bg-white border border-[#E5E7EB] flex items-center justify-center text-[#0B7A0B] hover:bg-[#0B7A0B] hover:text-white transition-colors"
+                    className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all duration-300 ease-out min-h-[40px] min-w-[40px]"
                     aria-label="Instagram"
                   >
                     <Instagram className="w-4 h-4" />
@@ -188,7 +188,7 @@ export default async function ContactPage({
                     href={settings.youtube_url || "https://youtube.com/@ceylonaquaticplants"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-xl bg-white border border-[#E5E7EB] flex items-center justify-center text-[#0B7A0B] hover:bg-[#0B7A0B] hover:text-white transition-colors"
+                    className="w-10 h-10 rounded-xl bg-[#FF0000] text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all duration-300 ease-out min-h-[40px] min-w-[40px]"
                     aria-label="YouTube"
                   >
                     <Youtube className="w-4 h-4" />
@@ -197,10 +197,10 @@ export default async function ContactPage({
                     href={settings.linkedin_url || "https://linkedin.com/company/ceylonaquaticplants"}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-xl bg-white border border-[#E5E7EB] flex items-center justify-center text-[#0B7A0B] hover:bg-[#0B7A0B] hover:text-white transition-colors"
+                    className="w-10 h-10 rounded-xl bg-[#0A66C2] text-white flex items-center justify-center shadow-md hover:scale-110 active:scale-95 transition-all duration-300 ease-out min-h-[40px] min-w-[40px]"
                     aria-label="LinkedIn"
                   >
-                    <Linkedin className="w-4 h-4" />
+                    <Linkedin className="w-4 h-4" fill="currentColor" />
                   </a>
                 </div>
               </div>

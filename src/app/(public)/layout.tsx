@@ -29,8 +29,8 @@ export default function PublicLayout({
       availableLanguage: ["English", "Sinhala"],
     },
     sameAs: [
-      "https://facebook.com/ceylonaquaticplants",
-      "https://instagram.com/ceylonaquaticplants",
+      "https://www.facebook.com/share/193MN65SYH/",
+      "https://www.instagram.com/ceylonaquaplants?dmpr=MXN4amhxZXgycWRwbA==",
       "https://youtube.com/@ceylonaquaticplants",
       "https://linkedin.com/company/ceylonaquaticplants",
     ],
