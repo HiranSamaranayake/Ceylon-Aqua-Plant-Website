@@ -1657,7 +1657,7 @@ export async function getCategories(options?: { activeOnly?: boolean }): Promise
       query = query.eq("is_active", true);
     }
     const { data, error } = await query;
-    if (!error && data) {
+    if (!error && data && data.length > 0) {
       return data;
     }
   }
@@ -1763,7 +1763,7 @@ export async function getPlants(options?: {
       if (cat) query = query.eq("category_id", cat.id);
     }
     const { data, error } = await query.order("created_at", { ascending: false });
-    if (!error && data) return data;
+    if (!error && data && data.length > 0) return data;
   }
 
   let list = [...plantsStore];
