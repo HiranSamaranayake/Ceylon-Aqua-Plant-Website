@@ -249,13 +249,13 @@ export default function AdminVideosPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#0A2D5B] uppercase mb-1">YouTube URL</label>
+                <label className="block text-xs font-bold text-[#0A2D5B] uppercase mb-1">Video URL (File path or YouTube URL)</label>
                 <input
-                  type="url"
+                  type="text"
                   required
                   value={editingVideo.video_url || ""}
                   onChange={(e) => setEditingVideo({ ...editingVideo, video_url: e.target.value })}
-                  placeholder="https://www.youtube.com/watch?v=..."
+                  placeholder="/videos/aqua-plant-video.mp4 or https://www.youtube.com/watch?v=..."
                   className="w-full px-3 py-2 rounded-xl border border-[#E5E7EB] focus:border-[#0B7A0B] text-xs font-mono text-[#0A2D5B]"
                 />
               </div>

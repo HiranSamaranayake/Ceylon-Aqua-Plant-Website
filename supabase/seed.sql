@@ -1317,31 +1317,13 @@ VALUES
 INSERT INTO public.videos (title, description, video_url, thumbnail_url, is_featured, is_published, display_order)
 VALUES
 (
-    'Ceylon Aquatic Plants — Nursery & Cultivation Tour',
-    'A journey through our tropical cultivation nursery in Sri Lanka, demonstrating sustainable hydroponic growing practices, water filtration, and plant health.',
-    'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-    'https://images.unsplash.com/photo-1520302630591-fd1c66edc19d?auto=format&fit=crop&w=800&q=80',
+    'Ceylon Aquatic Plants — Nursery & Production Showcase',
+    'Explore our tropical aquatic plant nursery in Sri Lanka, demonstrating our sustainable cultivation practices, healthy aquatic flora, and dedicated export quality operations.',
+    '/videos/aqua-plant-video.mp4',
+    '/images/plants-bunch/plants-bunch-category.jpg',
     true,
     true,
     1
-),
-(
-    'Art of Aquascaping: Designing with Bunched & Potted Plants',
-    'Master tips on plant grouping, trimming techniques, and hardscape positioning for long-term aquarium vitality.',
-    'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-    '/images/potted-plants/potted-plants-category.jpg',
-    false,
-    true,
-    2
-),
-(
-    'Tissue Culture In-Vitro: Lab-to-Aquarium Acclimatization',
-    'Step-by-step demonstration of unpacking, rinsing, and planting sterile in-vitro cups into high-grade aquascaping substrates.',
-    'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-    '/images/tissue-culture/tissue-culture-category.jpg',
-    false,
-    true,
-    3
 );
 
 -- 6. INSERT DEFAULT DOCUMENTS

@@ -11,6 +11,8 @@ import FadeIn from "@/components/animations/FadeIn";
 import AnimatedHeroTitle from "@/components/animations/AnimatedHeroTitle";
 import { StaggerContainer, StaggerItem } from "@/components/animations/Stagger";
 import SafeImage from "@/components/SafeImage";
+import HomepageVideoPlayer from "@/components/HomepageVideoPlayer";
+import { extractYouTubeId } from "@/lib/utils";
 import {
   ArrowRight,
   Leaf,
@@ -31,6 +33,7 @@ export default async function HomePage() {
   ]);
 
   const featuredVideo = videos[0] || null;
+  const featuredYouTubeId = featuredVideo ? extractYouTubeId(featuredVideo.video_url) : null;
 
   return (
     <div className="space-y-0 bg-[#F8FAFC]">
@@ -337,25 +340,11 @@ export default async function HomePage() {
                 </div>
 
                 <div className="lg:col-span-7">
-                  <div className="group relative aspect-video rounded-2xl sm:rounded-3xl overflow-hidden bg-white border-2 border-[#0E7CDB]/40 shadow-lg hover:shadow-2xl hover:border-[#0E7CDB] transition-all duration-300 ease-out">
-                    <SafeImage
-                      src={featuredVideo.thumbnail_url || "/images/plants-bunch/plants-bunch-category.jpg"}
-                      alt={featuredVideo.title}
-                      fallbackText={featuredVideo.title}
-                      fallbackSrc="/images/plants-bunch/plants-bunch-category.jpg"
-                      fill
-                      className="object-cover group-hover:scale-108 transition-transform duration-300 ease-out"
-                    />
-                    <div className="absolute inset-0 bg-black/25 flex items-center justify-center">
-                      <Link
-                        href="/video"
-                        className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#F7C600] text-[#0A2D5B] flex items-center justify-center shadow-lg hover:scale-105 hover:bg-[#E5B700] transition-all min-h-[44px] min-w-[44px]"
-                        aria-label="Play video"
-                      >
-                        <Play className="w-5 h-5 sm:w-6 sm:h-6 fill-current ml-0.5" />
-                      </Link>
-                    </div>
-                  </div>
+                  <HomepageVideoPlayer
+                    videoUrl={featuredVideo.video_url}
+                    title={featuredVideo.title}
+                    youtubeId={featuredYouTubeId}
+                  />
                 </div>
 
               </div>
