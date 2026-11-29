@@ -12,7 +12,8 @@ import {
   Instagram,
   Youtube,
   Linkedin,
-  ShieldCheck
+  ShieldCheck,
+  Navigation
 } from "lucide-react";
 import type { Metadata } from "next";
 
@@ -219,32 +220,49 @@ export default async function ContactPage({
           </div>
 
           {/* Embedded Map Section */}
-          {settings.map_embed_url && (
-            <div className="mt-16 bg-white rounded-3xl overflow-hidden border-2 border-[#0E7CDB]/35 hover:border-[#0E7CDB] shadow-md hover:shadow-xl transition-all duration-300 ease-out">
-              <div className="p-5 border-b border-[#E5E7EB] flex items-center justify-between">
-                <div>
-                  <h3 className="text-base font-bold text-[#0A2D5B] font-display">
-                    Nursery Facility Location
-                  </h3>
-                  <p className="text-xs text-[#6B7280]">
-                    No: 36/24, Sampath Pedesa, Lionel Jayasinghe Mawatha, Godagama, Homagama, Colombo , Srilanka
-                  </p>
+          <div className="mt-12 sm:mt-16 bg-white rounded-2xl sm:rounded-3xl overflow-hidden border-2 border-[#0E7CDB]/35 hover:border-[#0E7CDB] shadow-md hover:shadow-xl transition-all duration-300 ease-out">
+            <div className="p-4 sm:p-6 border-b border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B7A0B] uppercase tracking-wider">
+                  <MapPin className="w-3.5 h-3.5 text-[#0B7A0B]" />
+                  <span>Google Maps Location</span>
                 </div>
+                <h3 className="text-base sm:text-lg md:text-xl font-bold text-[#0A2D5B] font-display">
+                  Ceylon Aqua Plants (Aquarium Plants Export Company)
+                </h3>
+                <p className="text-xs sm:text-sm text-[#6B7280] flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                  <span>{settings.address}</span>
+                  <span className="hidden sm:inline text-[#E5E7EB]">•</span>
+                  <span className="text-[#0E7CDB] font-medium">Lat: 6.859114, Long: 80.0393925</span>
+                </p>
               </div>
-              <div className="relative aspect-[21/9] sm:aspect-[21/7] w-full bg-gray-100">
-                <iframe
-                  src={settings.map_embed_url}
-                  title="Ceylon Aquatic Plants Google Map Location"
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+
+              <div className="shrink-0 pt-1 sm:pt-0">
+                <a
+                  href="https://maps.app.goo.gl/o5HdAJhoVHZA7LqC8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-[#F7C600] hover:bg-[#E5B700] text-[#0A2D5B] shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 min-h-[44px]"
+                >
+                  <Navigation className="w-4 h-4 fill-current" />
+                  <span>Get Directions</span>
+                </a>
               </div>
             </div>
-          )}
+
+            <div className="relative w-full h-[360px] sm:h-[440px] md:h-[500px] bg-[#EFF6FF]/30">
+              <iframe
+                src={settings.map_embed_url || "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.2721869871183!2d80.0368176!3d6.859114!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2524cefa2cf93%3A0x1cecfffdbf82a3f9!2sCeylon%20Aqua%20Plants%20(%20Aquarium%20Plants%20Export%20Company%20)!5e0!3m2!1sen!2slk!4v1700000000000!5m2!1sen!2slk"}
+                title="Ceylon Aqua Plants (Aquarium Plants Export Company) Google Map Location"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              />
+            </div>
+          </div>
         </div>
       </section>
     </div>
