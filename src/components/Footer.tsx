@@ -18,7 +18,6 @@ const PLANT_CATEGORIES = [
   { name: "Plants Bunch", href: "/aquarium-plants/plants-bunch" },
   { name: "Potted Plants", href: "/aquarium-plants/potted-plants" },
   { name: "Garden-Pond Plants", href: "/aquarium-plants/garden-pond-plants" },
-  { name: "Terrarium Plants", href: "/aquarium-plants/terrarium-plants" },
   { name: "Tissue Culture", href: "/aquarium-plants/tissue-culture" },
   { name: "Other Products", href: "/aquarium-plants/other-products" },
 ];

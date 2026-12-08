@@ -40,7 +40,7 @@ export default async function AquariumPlantsPage({
                 Aquarium Plants Catalogue
               </h1>
               <p className="text-xs sm:text-sm md:text-base text-[#6B7280] leading-relaxed">
-                Explore our diverse collection of live aquatic plants, carefully categorized across bunched stems, established potted specimens, pond botanicals, terrarium varieties, and sterile tissue cultures.
+                Explore our diverse collection of live aquatic plants, carefully categorized across bunched stems, established potted specimens, pond botanicals, and sterile tissue cultures.
               </p>
             </div>
           </FadeIn>

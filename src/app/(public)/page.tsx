@@ -237,7 +237,7 @@ export default async function HomePage() {
                   Botanical Collections
                 </h2>
                 <p className="text-xs sm:text-sm text-[#6B7280] mt-1.5 sm:mt-2 max-w-xl leading-relaxed">
-                  Explore our six core aquatic and moisture-loving plant categories, prepared for aquascaping hobbyists and commercial showcases.
+                  Explore our five core aquatic plant categories, prepared for aquascaping hobbyists and commercial showcases.
                 </p>
               </div>
 

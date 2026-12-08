@@ -17,7 +17,7 @@ export const revalidate = 60;
 
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const category = await getCategoryBySlug(params.category);
-  if (!category) return {};
+  if (!category || !category.is_active) return {};
 
   return {
     title: category.seo_title || `${category.name} | Ceylon Aquatic Plants (Pvt) Ltd`,
@@ -47,7 +47,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     getCategories({ activeOnly: true }),
   ]);
 
-  if (!category) {
+  if (!category || !category.is_active) {
     notFound();
   }
 

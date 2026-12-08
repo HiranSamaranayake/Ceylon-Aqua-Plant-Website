@@ -59,28 +59,49 @@ export default function AquariumPlantsCatalogue({
     }
   };
 
-  // Filter plants based on selected category and search query
+  // Filter and sort plants based on selected category and search query
   const filteredPlants = useMemo(() => {
-    return plants.filter((plant) => {
-      // Category match
-      const matchesCategory =
-        selectedCategory === "all" ||
-        plant.category?.slug === selectedCategory ||
-        plant.category_id === selectedCategory;
-
-      // Search match
-      const query = searchQuery.trim().toLowerCase();
-      const matchesSearch =
-        !query ||
-        plant.name.toLowerCase().includes(query) ||
-        (plant.scientific_name &&
-          plant.scientific_name.toLowerCase().includes(query)) ||
-        (plant.short_description &&
-          plant.short_description.toLowerCase().includes(query));
-
-      return matchesCategory && matchesSearch;
+    const categoryOrderMap = new Map<string, number>();
+    categories.forEach((c) => {
+      categoryOrderMap.set(c.id, c.display_order ?? 99);
+      categoryOrderMap.set(c.slug, c.display_order ?? 99);
     });
-  }, [plants, selectedCategory, searchQuery]);
+
+    return plants
+      .filter((plant) => {
+        // Category match
+        const matchesCategory =
+          selectedCategory === "all" ||
+          plant.category?.slug === selectedCategory ||
+          plant.category_id === selectedCategory;
+
+        // Search match
+        const query = searchQuery.trim().toLowerCase();
+        const matchesSearch =
+          !query ||
+          plant.name.toLowerCase().includes(query) ||
+          (plant.scientific_name &&
+            plant.scientific_name.toLowerCase().includes(query)) ||
+          (plant.short_description &&
+            plant.short_description.toLowerCase().includes(query));
+
+        return matchesCategory && matchesSearch;
+      })
+      .sort((a, b) => {
+        if (selectedCategory === "all") {
+          const orderA =
+            a.category?.display_order ??
+            categoryOrderMap.get(a.category_id) ??
+            99;
+          const orderB =
+            b.category?.display_order ??
+            categoryOrderMap.get(b.category_id) ??
+            99;
+          if (orderA !== orderB) return orderA - orderB;
+        }
+        return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
+      });
+  }, [plants, categories, selectedCategory, searchQuery]);
 
   const activeCategoryObj = categories.find((c) => c.slug === selectedCategory);
   const activeCategoryName =

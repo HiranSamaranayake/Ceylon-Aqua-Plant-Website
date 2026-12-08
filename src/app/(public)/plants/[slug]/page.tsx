@@ -29,7 +29,7 @@ export const revalidate = 60;
 
 export async function generateMetadata({ params }: PlantDetailProps): Promise<Metadata> {
   const plant = await getPlantBySlug(params.slug);
-  if (!plant) return {};
+  if (!plant || !plant.is_published || plant.category?.is_active === false) return {};
 
   return {
     title: plant.seo_title || `${plant.name} | Live Aquarium Plants | Ceylon Aquatic Plants`,
@@ -55,7 +55,7 @@ export async function generateMetadata({ params }: PlantDetailProps): Promise<Me
 export default async function PlantDetailPage({ params }: PlantDetailProps) {
   const plant = await getPlantBySlug(params.slug);
 
-  if (!plant) {
+  if (!plant || !plant.is_published || plant.category?.is_active === false) {
     notFound();
   }
 
