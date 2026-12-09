@@ -171,7 +171,7 @@ export default function FloatingImagesBanner() {
                   src={plant.imageUrl}
                   alt={`${plant.name} - Ceylon Aquatic Plants`}
                   fallbackText={plant.name}
-                  fallbackSrc="/images/potted-plants/potted-plants-category.jpg"
+                  fallbackSrc="/images/potted-plants/echinodorus-parviflorus-tropica.jpg"
                   fill
                   sizes="(max-width: 640px) 208px, 256px"
                   className="object-contain p-2.5 group-hover:scale-108 transition-transform duration-300 ease-out motion-reduce:transform-none"

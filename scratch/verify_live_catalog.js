@@ -47,6 +47,9 @@ function extractCards(html) {
 (async () => {
   const routes = [
     { path: '/', label: 'Homepage' },
+    { path: '/about', label: 'About' },
+    { path: '/gallery', label: 'Gallery' },
+    { path: '/video', label: 'Video' },
     { path: '/aquarium-plants', label: 'All Plants', expectedCount: 55 },
     { path: '/aquarium-plants/plants-bunch', label: 'Plants Bunch', expectedCount: 10 },
     { path: '/aquarium-plants/potted-plants', label: 'Potted Plants', expectedCount: 29 },

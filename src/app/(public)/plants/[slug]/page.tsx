@@ -179,7 +179,7 @@ export default async function PlantDetailPage({ params }: PlantDetailProps) {
                 src={plant.main_image_url}
                 alt={`${plant.name} - Ceylon Aquatic Plants Specimen`}
                 fallbackText={plant.name}
-                fallbackSrc="/images/potted-plants/potted-plants-category.jpg"
+                fallbackSrc="/images/potted-plants/echinodorus-parviflorus-tropica.jpg"
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"

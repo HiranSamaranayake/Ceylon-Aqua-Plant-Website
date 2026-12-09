@@ -90,7 +90,7 @@ export default async function AboutPage() {
             </div>
             <div className="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md hover:shadow-xl border-2 border-[#34C759]/40 hover:border-[#0B7A0B] hover:-translate-y-1.5 -mt-2 sm:-mt-4 bg-white transition-all duration-300 ease-out motion-reduce:transform-none">
               <SafeImage
-                src="/images/tissue-culture/tissue-culture-category.jpg"
+                src="/images/tissue-culture/alternanthera-reineckii-mini-cup.jpg"
                 alt="Sterile tissue culture laboratory container"
                 fallbackText="Sterile tissue culture container"
                 fill

@@ -234,10 +234,10 @@ export default function VideoPlayerView({ videos }: VideoPlayerViewProps) {
                   >
                     <div className="relative aspect-video w-full overflow-hidden bg-[#F8FAFC]">
                       <SafeImage
-                        src={vid.thumbnail_url || "/images/plants-bunch/plants-bunch-category.jpg"}
+                        src={vid.thumbnail_url || "/images/plants-bunch/alternanthera-lilacina-bunch.jpg"}
                         alt={vid.title}
                         fallbackText={vid.title}
-                        fallbackSrc="/images/plants-bunch/plants-bunch-category.jpg"
+                        fallbackSrc="/images/plants-bunch/alternanthera-lilacina-bunch.jpg"
                         fill
                         className="object-cover group-hover:scale-108 transition-transform duration-300 ease-out motion-reduce:transform-none"
                       />

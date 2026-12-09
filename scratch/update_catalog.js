@@ -279,7 +279,7 @@ const bunchPlants = sortByCommonName([
     slug: 'hygrophila-stricta-bunch',
     name: 'Needs Manual Verification - Hygrophila Stricta',
     scientific_name: 'Needs Manual Verification',
-    main_image_url: '/images/plants-bunch/hygrophila-stricta-bunch.jpg',
+    main_image_url: '/images/manual-verification/hygrophila-stricta-bunch.jpg',
     short_description:
       'Needs Manual Verification: photo filename Hygrophila Stricta.jpg has no separate Excel entry (Excel lists WP179 Nomaphila stricta / corymbosa stricta, already matched in Potted Plants).',
     origin: 'Southeast Asia',
@@ -292,7 +292,7 @@ const bunchPlants = sortByCommonName([
     slug: 'ludwigia-palustris-super-red-bunch',
     name: 'Needs Manual Verification - Ludwigia palustris Super red',
     scientific_name: 'Needs Manual Verification',
-    main_image_url: '/images/plants-bunch/ludwigia-palustris-super-red-bunch.jpg',
+    main_image_url: '/images/manual-verification/ludwigia-palustris-super-red-bunch.jpg',
     short_description:
       "Needs Manual Verification: photo filename Ludwigia palustris Super red.jpg could correspond to Excel WP265 (Ludwegia species 'Super Red'), WP157 (Ludwegia palustris), or WP296 (Ludwigia super Red Bonsai).",
     origin: 'North & Central America',
@@ -924,7 +924,7 @@ const pottedPlants = sortByCommonName([
     slug: 'eustralis-brown-leaf-potted',
     name: "Needs Manual Verification - Eustralis spe. 'Brown leaf'",
     scientific_name: 'Needs Manual Verification',
-    main_image_url: '/images/potted-plants/eustralis-brown-leaf.jpg',
+    main_image_url: '/images/manual-verification/eustralis-brown-leaf-potted.jpg',
     short_description:
       "Needs Manual Verification: photo filename Eustralis spe. 'Brown leaf'.jpg has no matching Excel entry.",
     origin: 'Australia / Southeast Asia',
@@ -937,7 +937,7 @@ const pottedPlants = sortByCommonName([
     slug: 'limnophila-aromaticoides-colour-potted',
     name: "Needs Manual Verification - Limnophila aromaticoides 'Colour'",
     scientific_name: 'Needs Manual Verification',
-    main_image_url: '/images/potted-plants/limnophila-aromaticoides-colour.jpg',
+    main_image_url: '/images/manual-verification/limnophila-aromaticoides-colour-potted.jpg',
     short_description:
       "Needs Manual Verification: photo filename Limnophila aromaticoides 'Colour'.jpg does not match Excel's 'hybrid Purple' or 'Variegated' cultivar names exactly.",
     origin: 'Southeast Asia',
@@ -950,7 +950,7 @@ const pottedPlants = sortByCommonName([
     slug: 'ludwigia-repens-rubin-potted',
     name: 'Needs Manual Verification - Ludwegia repens',
     scientific_name: 'Needs Manual Verification',
-    main_image_url: '/images/potted-plants/ludwigia-repens-rubin.jpg',
+    main_image_url: '/images/manual-verification/ludwegia-repens-potted.jpg',
     short_description:
       "Needs Manual Verification: two different photos (Ludwegia repens.jpg and Ludwegia repens - Pot.jpg) exist alongside Excel WP146 (Evening primrose) and WP155 (Creeping primrose 'Purple').",
     origin: 'North America',
@@ -963,7 +963,7 @@ const pottedPlants = sortByCommonName([
     slug: 'ludwigia-repens-green-pot-review',
     name: 'Needs Manual Verification - Ludwegia repens - Pot',
     scientific_name: 'Needs Manual Verification',
-    main_image_url: '/images/potted-plants/ludwigia-repens-rubin.jpg',
+    main_image_url: '/images/manual-verification/ludwegia-repens-pot-potted.jpg',
     short_description:
       'Needs Manual Verification: second Ludwigia repens pot photo (Ludwegia repens - Pot.jpg) awaiting cultivar confirmation.',
     origin: 'North America',
@@ -976,7 +976,7 @@ const pottedPlants = sortByCommonName([
     slug: 'mayaca-fluviatilis-potted',
     name: 'Needs Manual Verification - Mayaca fluviatilis',
     scientific_name: 'Needs Manual Verification',
-    main_image_url: '/images/potted-plants/mayaca-fluviatilis.jpg',
+    main_image_url: '/images/manual-verification/mayaca-fluviatilis-potted.jpg',
     short_description:
       'Needs Manual Verification: Mayaca fluviatilis does not appear in the Excel list (Excel only lists WP167 Mayaca sellowiniana and WP168 Mayaca vandelii).',
     origin: 'South America',
@@ -989,7 +989,7 @@ const pottedPlants = sortByCommonName([
     slug: 'nomaphila-corymbosa-green-leaf-potted',
     name: "Needs Manual Verification - Nomaphila corymbosa 'Green leaf'",
     scientific_name: 'Needs Manual Verification',
-    main_image_url: '/images/potted-plants/nomaphila-corymbosa-green-leaf.jpg',
+    main_image_url: '/images/manual-verification/nomaphila-corymbosa-green-leaf-potted.jpg',
     short_description:
       "Needs Manual Verification: could correspond to Excel WP177 (Nomaphila 'Green Leaf') or WP265 (Nomaphila corymbosa 'Green').",
     origin: 'Southeast Asia',
@@ -1478,7 +1478,7 @@ const tissueCulturePlants = sortByCommonName([
     slug: 'ludwigia-glandulosa-in-vitro',
     name: 'Needs Manual Verification - Ludwigia glandulosa',
     scientific_name: 'Needs Manual Verification',
-    main_image_url: '/images/tissue-culture/ludwigia-glandulosa-cup.jpg',
+    main_image_url: '/images/manual-verification/ludwigia-glandulosa-cup.jpg',
     short_description:
       'Needs Manual Verification: Ludwigia glandulosa does not appear in the provided Excel plant list.',
     origin: 'Laboratory Propagated (North America)',
@@ -1491,7 +1491,7 @@ const tissueCulturePlants = sortByCommonName([
     slug: 'pogostemon-helferi-downoi-in-vitro',
     name: 'Needs Manual Verification - Pogostemon helferi',
     scientific_name: 'Needs Manual Verification',
-    main_image_url: '/images/tissue-culture/hygrophila-difformis-cup.jpg',
+    main_image_url: '',
     short_description:
       'Needs Manual Verification: legacy placeholder record without a cup photograph or Excel entry.',
     origin: 'Thailand',
@@ -1533,8 +1533,8 @@ for (const p of allPlants) {
     publishedImgSet.add(p.main_image_url);
   }
 
-  const pubPath = 'public' + p.main_image_url;
-  if (!fs.existsSync(pubPath)) throw new Error('Missing public image: ' + pubPath);
+  const pubPath = p.main_image_url ? 'public' + p.main_image_url : '';
+  if (pubPath && !fs.existsSync(pubPath)) throw new Error('Missing public image: ' + pubPath);
 }
 
 console.log(

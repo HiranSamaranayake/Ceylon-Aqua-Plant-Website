@@ -27,6 +27,14 @@ export default function PlantCard({
     plant.main_image_url?.includes("terrarium-plants") ||
     plant.category?.slug === "terrarium-plants";
 
+  const isTargetFontHierarchyCategory =
+    plant.category?.slug === "plants-bunch" ||
+    plant.category?.slug === "potted-plants" ||
+    plant.category?.slug === "tissue-culture" ||
+    plant.category_id === "c1000000-0000-0000-0000-000000000001" ||
+    plant.category_id === "c1000000-0000-0000-0000-000000000002" ||
+    plant.category_id === "c1000000-0000-0000-0000-000000000005";
+
   return (
     <div className="group bg-white rounded-2xl overflow-hidden border-2 border-[#34C759]/40 shadow-md hover:shadow-xl hover:border-[#0B7A0B] hover:-translate-y-2 hover:scale-[1.015] transition-all duration-300 ease-out flex flex-col h-full motion-reduce:transform-none">
       {/* Plant Image Container */}
@@ -35,7 +43,7 @@ export default function PlantCard({
           src={plant.main_image_url}
           alt={`${plant.name} - Ceylon Aquatic Plants`}
           fallbackText={plant.name}
-          fallbackSrc="/images/potted-plants/potted-plants-category.jpg"
+          fallbackSrc="/images/potted-plants/echinodorus-parviflorus-tropica.jpg"
           fill
           sizes="(max-width: 480px) 50vw, (max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
           className={`${
@@ -67,13 +75,25 @@ export default function PlantCard({
         <div>
           {/* Scientific Name */}
           {plant.scientific_name && (
-            <p className="text-[11px] xs:text-xs font-serif italic text-[#0B7A0B] mb-1 truncate">
+            <p
+              className={`${
+                isTargetFontHierarchyCategory
+                  ? "text-[15px] xs:text-base sm:text-lg leading-snug line-clamp-2"
+                  : "text-[11px] xs:text-xs truncate"
+              } font-serif italic text-[#0B7A0B] mb-1`}
+            >
               {plant.scientific_name}
             </p>
           )}
 
           {/* Plant Name */}
-          <h3 className="text-sm xs:text-base sm:text-lg font-bold text-[#0A2D5B] group-hover:text-[#0B7A0B] transition-colors leading-snug font-display line-clamp-2">
+          <h3
+            className={`${
+              isTargetFontHierarchyCategory
+                ? "text-xs xs:text-[13px] sm:text-sm"
+                : "text-sm xs:text-base sm:text-lg"
+            } font-bold text-[#0A2D5B] group-hover:text-[#0B7A0B] transition-colors leading-snug font-display line-clamp-2`}
+          >
             <Link href={`/plants/${plant.slug}`}>
               {plant.name}
             </Link>

@@ -113,7 +113,7 @@ export default async function HomePage() {
                   <SafeImage
                     src="https://images.unsplash.com/photo-1520302630591-fd1c66edc19d?auto=format&fit=crop&w=1400&q=85"
                     alt="Lush underwater aquascape with vibrant live aquatic plants"
-                    fallbackSrc="/images/plants-bunch/plants-bunch-category.jpg"
+                    fallbackSrc="/images/plants-bunch/alternanthera-lilacina-bunch.jpg"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 45vw"

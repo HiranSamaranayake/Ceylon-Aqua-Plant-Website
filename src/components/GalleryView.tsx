@@ -40,7 +40,7 @@ export default function GalleryView({ initialImages }: GalleryViewProps) {
                 src={image.image_url}
                 alt={image.title || "Ceylon Aquatic Plants Photography"}
                 fallbackText="Ceylon Aquatic Plants"
-                fallbackSrc="/images/plants-bunch/plants-bunch-category.jpg"
+                fallbackSrc="/images/plants-bunch/alternanthera-lilacina-bunch.jpg"
                 fill
                 sizes="(max-width: 480px) 50vw, (max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
                 className="object-cover group-hover:scale-108 transition-transform duration-300 ease-out motion-reduce:transform-none"

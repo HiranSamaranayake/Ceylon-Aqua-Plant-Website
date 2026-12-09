@@ -133,7 +133,7 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
                     src={category.image_url}
                     alt={category.name}
                     fallbackText={category.name}
-                    fallbackSrc="/images/potted-plants/potted-plants-category.jpg"
+                    fallbackSrc="/images/potted-plants/echinodorus-parviflorus-tropica.jpg"
                     fill
                     className={`${
                       isContained ? "object-contain p-3" : "object-cover"

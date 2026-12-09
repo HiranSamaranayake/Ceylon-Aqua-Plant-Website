@@ -32,7 +32,7 @@ export default function CategoryCard({ category }: CategoryCardProps) {
           src={category.image_url}
           alt={`${category.name} - Ceylon Aquatic Plants`}
           fallbackText={category.name}
-          fallbackSrc="/images/potted-plants/potted-plants-category.jpg"
+          fallbackSrc="/images/potted-plants/echinodorus-parviflorus-tropica.jpg"
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           className={`${
