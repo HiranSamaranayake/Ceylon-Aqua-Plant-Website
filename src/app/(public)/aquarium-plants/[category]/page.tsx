@@ -60,6 +60,8 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     category.image_url?.includes("plants-bunch") ||
     category.slug === "potted-plants" ||
     category.image_url?.includes("potted-plants") ||
+    category.slug === "plant-production" ||
+    category.image_url?.includes("plant-production") ||
     category.slug === "terrarium-plants" ||
     category.image_url?.includes("terrarium-plants");
 

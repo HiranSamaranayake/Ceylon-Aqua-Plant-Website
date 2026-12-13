@@ -24,6 +24,8 @@ export default function PlantCard({
     plant.category?.slug === "plants-bunch" ||
     plant.main_image_url?.includes("potted-plants") ||
     plant.category?.slug === "potted-plants" ||
+    plant.main_image_url?.includes("plant-production") ||
+    plant.category?.slug === "plant-production" ||
     plant.main_image_url?.includes("terrarium-plants") ||
     plant.category?.slug === "terrarium-plants";
 
@@ -34,6 +36,12 @@ export default function PlantCard({
     plant.category_id === "c1000000-0000-0000-0000-000000000001" ||
     plant.category_id === "c1000000-0000-0000-0000-000000000002" ||
     plant.category_id === "c1000000-0000-0000-0000-000000000005";
+
+  const isPondOrProductionCategory =
+    plant.category?.slug === "garden-pond-plants" ||
+    plant.category?.slug === "plant-production" ||
+    plant.category_id === "c1000000-0000-0000-0000-000000000003" ||
+    plant.category_id === "c1000000-0000-0000-0000-000000000007";
 
   return (
     <div className="group bg-white rounded-2xl overflow-hidden border-2 border-[#34C759]/40 shadow-md hover:shadow-xl hover:border-[#0B7A0B] hover:-translate-y-2 hover:scale-[1.015] transition-all duration-300 ease-out flex flex-col h-full motion-reduce:transform-none">
@@ -77,7 +85,9 @@ export default function PlantCard({
           {plant.scientific_name && (
             <p
               className={`${
-                isTargetFontHierarchyCategory
+                isPondOrProductionCategory
+                  ? "text-[15px] xs:text-base sm:text-lg font-bold leading-snug line-clamp-2"
+                  : isTargetFontHierarchyCategory
                   ? "text-[15px] xs:text-base sm:text-lg leading-snug line-clamp-2"
                   : "text-[11px] xs:text-xs truncate"
               } font-serif italic text-[#0B7A0B] mb-1`}
@@ -89,7 +99,7 @@ export default function PlantCard({
           {/* Plant Name */}
           <h3
             className={`${
-              isTargetFontHierarchyCategory
+              isTargetFontHierarchyCategory || isPondOrProductionCategory
                 ? "text-xs xs:text-[13px] sm:text-sm"
                 : "text-sm xs:text-base sm:text-lg"
             } font-bold text-[#0A2D5B] group-hover:text-[#0B7A0B] transition-colors leading-snug font-display line-clamp-2`}

@@ -5,6 +5,7 @@ const CAT_POTTED = 'c1000000-0000-0000-0000-000000000002';
 const CAT_POND = 'c1000000-0000-0000-0000-000000000003';
 const CAT_TERRARIUM = 'c1000000-0000-0000-0000-000000000004';
 const CAT_TC = 'c1000000-0000-0000-0000-000000000005';
+const CAT_PRODUCTION = 'c1000000-0000-0000-0000-000000000007';
 
 function makePlant({
   id,
@@ -55,6 +56,14 @@ function makePlant({
 function sortByCommonName(list) {
   return [...list].sort((a, b) =>
     a.name.localeCompare(b.name, 'en', { sensitivity: 'base' })
+  );
+}
+
+function sortByNormalName(list) {
+  return [...list].sort((a, b) =>
+    (a.scientific_name || a.name).localeCompare(b.scientific_name || b.name, 'en', {
+      sensitivity: 'base',
+    })
   );
 }
 
@@ -998,80 +1007,15 @@ const pottedPlants = sortByCommonName([
   }),
 ]);
 
-// 3. GARDEN-POND PLANTS (7 Verified Exact Excel Matches + 2 Needs Manual Verification)
-const pondPlants = sortByCommonName([
-  makePlant({
-    id: 'p1000000-0000-0000-0000-000000000026',
-    category_id: CAT_POND,
-    slug: 'floating-water-fern-salvinia-auriculata',
-    name: 'African payal',
-    scientific_name: 'Salvinia auriculata',
-    main_image_url: '/images/garden-pond-plants/floating-water-fern-salvinia-auriculata.jpg',
-    short_description:
-      'Velvety water-repellent floating fern pads providing natural shade and biological nutrient control.',
-    full_description:
-      'Salvinia auriculata creates lush emerald surface mats lined with fine trichome hairs that protect fish from harsh midday sun while absorbing excess pond nitrates.',
-    origin: 'Central & South America',
-    growth_rate: 'Very Fast',
-    plant_height: 'Floating / 2 - 5 cm',
-    light_demand: 'Medium to High',
-    co2_requirement: 'Low',
-    temperature_range: '18 - 30 °C',
-    placement: 'Pond Surface',
-    care_instructions:
-      'Float gently in calm pond zones away from heavy waterfall splash.',
-  }),
-  makePlant({
-    id: 'p1000000-0000-0000-0000-000000000023',
-    category_id: CAT_POND,
-    slug: 'asian-water-grass-hygroryza-aristata',
-    name: 'Assames',
-    scientific_name: 'Hygroyza aristata',
-    main_image_url: '/images/garden-pond-plants/asian-water-grass-hygroryza-aristata.jpg',
-    short_description:
-      'Distinctive floating grass featuring swollen spindle-shaped petioles and graceful bamboo-like leaves.',
-    full_description:
-      'Hygroyza aristata is a distinctive floating aquatic grass native to South Asia. Inflated leaf stalks act as natural floats supporting neat horizontal foliage mats.',
-    origin: 'Sri Lanka / South Asia',
-    growth_rate: 'Medium',
-    plant_height: 'Floating / 5 - 15 cm',
-    light_demand: 'High / Full Sunlight',
-    co2_requirement: 'Low',
-    temperature_range: '20 - 30 °C',
-    placement: 'Pond Surface / Floating',
-    care_instructions:
-      'Float on calm pond water receiving ample sunlight; fine roots shelter fish fry.',
-    is_featured: true,
-  }),
-  makePlant({
-    id: 'p1000000-0000-0000-0000-000000000025',
-    category_id: CAT_POND,
-    slug: 'mosaic-flower-ludwigia-sedioides',
-    name: 'False loosestrife',
-    scientific_name: 'Ludwigia sedioides',
-    main_image_url: '/images/garden-pond-plants/mosaic-flower-ludwigia-sedioides.jpg',
-    short_description:
-      'Geometric diamond-shaped floating leaf rosettes arranged like natural stained-glass mosaics.',
-    full_description:
-      'Ludwigia sedioides forms exquisite floating rosettes of dark green serrated leaves edged in warm red, accompanied by cheerful yellow surface flowers.',
-    origin: 'South America',
-    growth_rate: 'Medium to Fast',
-    plant_height: 'Floating Surface Rosette',
-    light_demand: 'High / Full Sunlight',
-    co2_requirement: 'Low',
-    temperature_range: '22 - 32 °C',
-    placement: 'Pond Surface',
-    care_instructions:
-      'Plant roots in submerged pond pots allowing rosette stems to spread across sunny water.',
-    is_featured: true,
-  }),
+// 3. GARDEN-POND PLANTS (8 Verified Exact Excel Matches sorted A-Z by Normal Plant Name + 1 Needs Manual Verification)
+const pondPlants = sortByNormalName([
   makePlant({
     id: 'p1000000-0000-0000-0000-000000000005',
     category_id: CAT_POND,
     slug: 'water-mimosa-neptunia-oleracea',
     name: 'Giant water sensitive plant',
     scientific_name: 'Aeschynomeme fluitans (Mimosa)',
-    main_image_url: '/images/garden-pond-plants/water-mimosa-neptunia-oleracea.jpg',
+    main_image_url: '/images/garden-pond-plants/aeschynomeme-fluitans.jpg',
     short_description:
       'Sensitive floating pond botanical with spongy white stems and delicate feathery leaflets.',
     full_description:
@@ -1093,7 +1037,7 @@ const pondPlants = sortByCommonName([
     slug: 'hornwort-ceratophyllum-demersum',
     name: 'Hornwort',
     scientific_name: 'Ceratophyllum demersum',
-    main_image_url: '/images/garden-pond-plants/hornwort-ceratophyllum-demersum.jpg',
+    main_image_url: '/images/garden-pond-plants/ceratophyllum-demersum.jpg',
     short_description:
       'Essential submerged oxygenating pond plant providing rapid biological water purification.',
     full_description:
@@ -1110,12 +1054,78 @@ const pondPlants = sortByCommonName([
     is_featured: true,
   }),
   makePlant({
+    id: 'p1000000-0000-0000-0000-000000000023',
+    category_id: CAT_POND,
+    slug: 'asian-water-grass-hygroryza-aristata',
+    name: 'Assames',
+    scientific_name: 'Hygroyza aristata',
+    main_image_url: '/images/garden-pond-plants/hygroyza-aristata.jpg',
+    short_description:
+      'Distinctive floating grass featuring swollen spindle-shaped petioles and graceful bamboo-like leaves.',
+    full_description:
+      'Hygroyza aristata is a distinctive floating aquatic grass native to South Asia. Inflated leaf stalks act as natural floats supporting neat horizontal foliage mats.',
+    origin: 'Sri Lanka / South Asia',
+    growth_rate: 'Medium',
+    plant_height: 'Floating / 5 - 15 cm',
+    light_demand: 'High / Full Sunlight',
+    co2_requirement: 'Low',
+    temperature_range: '20 - 30 °C',
+    placement: 'Pond Surface / Floating',
+    care_instructions:
+      'Float on calm pond water receiving ample sunlight; fine roots shelter fish fry.',
+    is_featured: true,
+  }),
+  makePlant({
+    id: 'p1000000-0000-0000-0000-000000000024',
+    category_id: CAT_POND,
+    slug: 'water-primrose-ludwigia-adscendens',
+    name: 'creeping primrose-willow',
+    scientific_name: 'Ludwigia helminthorhitza',
+    main_image_url: '/images/garden-pond-plants/ludwigia-helminthorhitza.jpg',
+    short_description:
+      'Trailing water primrose with glossy emerald leaves and reddish stems for sunny pond margins.',
+    full_description:
+      'Ludwigia helminthorhitza spreads gracefully across calm garden pond margins with lush rounded opposite leaves and natural surface buoyancy.',
+    origin: 'South & Central America / Tropical Pond Basins',
+    growth_rate: 'Fast',
+    plant_height: '10 - 25 cm',
+    light_demand: 'High / Full Sun',
+    co2_requirement: 'Low',
+    temperature_range: '20 - 32 °C',
+    placement: 'Pond Surface / Shallow Margin',
+    care_instructions:
+      'Anchor in shallow pond baskets or allow runners to float freely across sunlit water.',
+    is_published: true,
+  }),
+  makePlant({
+    id: 'p1000000-0000-0000-0000-000000000025',
+    category_id: CAT_POND,
+    slug: 'mosaic-flower-ludwigia-sedioides',
+    name: 'False loosestrife',
+    scientific_name: 'Ludwigia sedioides',
+    main_image_url: '/images/garden-pond-plants/ludwigia-sedioides.jpg',
+    short_description:
+      'Geometric diamond-shaped floating leaf rosettes arranged like natural stained-glass mosaics.',
+    full_description:
+      'Ludwigia sedioides forms exquisite floating rosettes of dark green serrated leaves edged in warm red, accompanied by cheerful yellow surface flowers.',
+    origin: 'South America',
+    growth_rate: 'Medium to Fast',
+    plant_height: 'Floating Surface Rosette',
+    light_demand: 'High / Full Sunlight',
+    co2_requirement: 'Low',
+    temperature_range: '22 - 32 °C',
+    placement: 'Pond Surface',
+    care_instructions:
+      'Plant roots in submerged pond pots allowing rosette stems to spread across sunny water.',
+    is_featured: true,
+  }),
+  makePlant({
     id: 'p1000000-0000-0000-0000-000000000027',
     category_id: CAT_POND,
     slug: 'water-lettuce-pistia-stratiotes',
     name: 'water cabbage',
     scientific_name: 'Pistia stratiotes',
-    main_image_url: '/images/garden-pond-plants/water-lettuce-pistia-stratiotes.jpg',
+    main_image_url: '/images/garden-pond-plants/pistia-stratiotes.jpg',
     short_description:
       'Velvety pale-emerald floating rosettes with trailing feathery roots ideal for Koi ponds.',
     full_description:
@@ -1131,12 +1141,33 @@ const pondPlants = sortByCommonName([
       'Keep leaves dry from top-down overhead splashing; thin excess runners periodically.',
   }),
   makePlant({
+    id: 'p1000000-0000-0000-0000-000000000026',
+    category_id: CAT_POND,
+    slug: 'floating-water-fern-salvinia-auriculata',
+    name: 'African payal',
+    scientific_name: 'Salvinia auriculata',
+    main_image_url: '/images/garden-pond-plants/salvinia-auriculata.jpg',
+    short_description:
+      'Velvety water-repellent floating fern pads providing natural shade and biological nutrient control.',
+    full_description:
+      'Salvinia auriculata creates lush emerald surface mats lined with fine trichome hairs that protect fish from harsh midday sun while absorbing excess pond nitrates.',
+    origin: 'Central & South America',
+    growth_rate: 'Very Fast',
+    plant_height: 'Floating / 2 - 5 cm',
+    light_demand: 'Medium to High',
+    co2_requirement: 'Low',
+    temperature_range: '18 - 30 °C',
+    placement: 'Pond Surface',
+    care_instructions:
+      'Float gently in calm pond zones away from heavy waterfall splash.',
+  }),
+  makePlant({
     id: 'p1000000-0000-0000-0000-000000000029',
     category_id: CAT_POND,
     slug: 'water-chestnut-trapa-natans',
     name: 'Water chesnut',
     scientific_name: 'Trapa natans',
-    main_image_url: '/images/garden-pond-plants/water-chestnut-trapa-natans.jpg',
+    main_image_url: '/images/garden-pond-plants/trapa-natans.jpg',
     short_description:
       'Ornamental floating pond rosettes featuring toothed triangular leaves and buoyant air bladders.',
     full_description:
@@ -1151,29 +1182,16 @@ const pondPlants = sortByCommonName([
     care_instructions:
       'Place directly onto sunny pond surface during warm seasons.',
   }),
-  // Needs Manual Verification (kept unpublished to avoid guessing unlabeled pond photos)
-  makePlant({
-    id: 'p1000000-0000-0000-0000-000000000024',
-    category_id: CAT_POND,
-    slug: 'water-primrose-ludwigia-adscendens',
-    name: 'Needs Manual Verification - Garden-Pond Photo 4',
-    scientific_name: 'Needs Manual Verification',
-    main_image_url: '/images/garden-pond-plants/water-primrose-ludwigia-adscendens.jpg',
-    short_description:
-      'Needs Manual Verification: unlabeled photo 4.jpeg shows a Ludwigia stem (candidate Excel FP12 Ludwigia helminthorhitza / creeping primrose-willow vs L. adscendens).',
-    origin: 'Tropical Asia',
-    is_featured: false,
-    is_published: false,
-  }),
+  // Needs Manual Verification (kept unpublished to avoid duplicate Salvinia auriculata or species mismatch)
   makePlant({
     id: 'p1000000-0000-0000-0000-000000000028',
     category_id: CAT_POND,
     slug: 'asian-hooded-fern-salvinia-cucullata',
-    name: 'Needs Manual Verification - Garden-Pond Photo 8',
+    name: 'Needs Manual Verification - Salvinia ariculata.JPG',
     scientific_name: 'Needs Manual Verification',
-    main_image_url: '/images/garden-pond-plants/asian-hooded-fern-salvinia-cucullata.jpg',
+    main_image_url: '/images/manual-verification/pond-salvinia-cucullata-review.jpg',
     short_description:
-      'Needs Manual Verification: photo 8.jpeg shows Salvinia cucullata, which is not listed in the provided Excel plant list.',
+      'Needs Manual Verification: filename states Salvinia ariculata.JPG while cupped leaves visually resemble Salvinia cucullata (not in Excel), and Packing Salvinia.jpg already represents FP02 Salvinia auriculata.',
     origin: 'Southeast Asia',
     is_featured: false,
     is_published: false,
@@ -1500,12 +1518,219 @@ const tissueCulturePlants = sortByCommonName([
   }),
 ]);
 
+// 6. PLANT PRODUCTION (7 Verified Exact Excel Matches sorted A-Z by Normal Plant Name + 4 Needs Manual Verification)
+const productionPlants = sortByNormalName([
+  makePlant({
+    id: 'p1000000-0000-0000-0000-000000000101',
+    category_id: CAT_PRODUCTION,
+    slug: 'bacopa-caroliniana-production',
+    name: 'Blue Water Hyssop',
+    scientific_name: 'Bacopa caroliniana',
+    main_image_url: '/images/plant-production/bacopa-caroliniana-field.jpg',
+    short_description:
+      'Cultivated in sunlit Sri Lankan open-air nursery fields showing natural flowering growth.',
+    full_description:
+      'Bacopa caroliniana cultivated in dedicated nursery beds under pure tropical sunlight, yielding vigorous disease-free stock for bunch and potted export.',
+    origin: 'Sri Lanka Field Cultivation (Native: North America)',
+    growth_rate: 'Medium',
+    plant_height: '15 - 35 cm',
+    light_demand: 'Medium to High',
+    co2_requirement: 'Optional',
+    temperature_range: '18 - 28 °C',
+    placement: 'Nursery Field / Midground to Background',
+    care_instructions:
+      'Grown in shallow mineral-rich irrigated nursery terraces under natural Ceylon sunshine.',
+  }),
+  makePlant({
+    id: 'p1000000-0000-0000-0000-000000000102',
+    category_id: CAT_PRODUCTION,
+    slug: 'hygrophila-cordata-red-production',
+    name: 'Gangster red plant',
+    scientific_name: "Hygrophila cordata 'Red'",
+    main_image_url: '/images/plant-production/hygrophila-cordata-red-field.jpg',
+    short_description:
+      'Sun-grown bronze-red emergent stands of Hygrophila cordata in irrigated field terraces.',
+    full_description:
+      "Hygrophila cordata 'Red' propagated outdoors in controlled water tables develops sturdy stems and warm bronze-crimson pigmentation.",
+    origin: 'Sri Lanka Field Cultivation (Southeast Asia)',
+    growth_rate: 'Medium to Fast',
+    plant_height: '20 - 45 cm',
+    light_demand: 'Medium',
+    co2_requirement: 'Optional',
+    temperature_range: '20 - 28 °C',
+    placement: 'Nursery Field / Background',
+    care_instructions:
+      'Flood-bed cultivation ensures hardy stem girth and clean transition into aquaria.',
+  }),
+  makePlant({
+    id: 'p1000000-0000-0000-0000-000000000103',
+    category_id: CAT_PRODUCTION,
+    slug: 'ludwigia-inclinata-production',
+    name: 'primrose inclinata',
+    scientific_name: 'Ludwegia inclinata',
+    main_image_url: '/images/plant-production/ludwigia-inclinata-submersed.jpg',
+    short_description:
+      'Vibrant submersed reddish-amber canopy cultivated under pure nursery water clarity.',
+    full_description:
+      'Ludwegia inclinata propagated completely submersed under tropical sunlight develops rich amber-crimson crowns and clean submerged foliage.',
+    origin: 'Sri Lanka Submersed Tank Production (Americas)',
+    growth_rate: 'Medium to Fast',
+    plant_height: '25 - 45 cm',
+    light_demand: 'High',
+    co2_requirement: 'Recommended',
+    temperature_range: '22 - 28 °C',
+    placement: 'Submersed Production / Background',
+    care_instructions:
+      'Cultivated submersed for immediate tank acclimatization without emersed melt.',
+    is_featured: true,
+  }),
+  makePlant({
+    id: 'p1000000-0000-0000-0000-000000000104',
+    category_id: CAT_PRODUCTION,
+    slug: 'myriophyllum-aquaticum-production',
+    name: 'Parrot feather',
+    scientific_name: 'Myriophyllum aquaticum',
+    main_image_url: '/images/plant-production/myriophyllum-aquaticum-field.jpg',
+    short_description:
+      'Thick feathery emerald-green whorls rising across fertile Sri Lankan water beds.',
+    full_description:
+      'Myriophyllum aquaticum grown in outdoor sunlit water channels produces dense feathery whorls suited for ponds, fountains, and large aquaria.',
+    origin: 'Sri Lanka Field Cultivation (South America)',
+    growth_rate: 'Fast',
+    plant_height: '25 - 50 cm',
+    light_demand: 'Medium to High',
+    co2_requirement: 'Optional',
+    temperature_range: '18 - 28 °C',
+    placement: 'Nursery Field / Pond & Background',
+    care_instructions:
+      'Sunlit shallow water propagation maintains compact, pest-free feathery foliage.',
+  }),
+  makePlant({
+    id: 'p1000000-0000-0000-0000-000000000105',
+    category_id: CAT_PRODUCTION,
+    slug: 'rotala-nanjenshan-production',
+    name: 'Nanjenshan Rotala',
+    scientific_name: "Rotala 'nanjenshan'",
+    main_image_url: '/images/plant-production/rotala-nanjenshan-field.jpg',
+    short_description:
+      'Dense bright chartreuse-green pine-like nursery lawns in irrigated cultivation fields.',
+    full_description:
+      "Rotala 'nanjenshan' grown in open-air moist nursery terraces forms lush dense mats of soft needle-whorled shoots ready for export harvesting.",
+    origin: 'Sri Lanka Field Cultivation (Taiwan / East Asia)',
+    growth_rate: 'Fast',
+    plant_height: '15 - 35 cm',
+    light_demand: 'Medium to High',
+    co2_requirement: 'Recommended',
+    temperature_range: '20 - 28 °C',
+    placement: 'Nursery Field / Midground to Background',
+    care_instructions:
+      'High-density horizontal propagation yields uniform tender stems.',
+  }),
+  makePlant({
+    id: 'p1000000-0000-0000-0000-000000000106',
+    category_id: CAT_PRODUCTION,
+    slug: 'rotala-macrandra-production',
+    name: 'Giant Red Rotala',
+    scientific_name: 'Rotala macrandra',
+    main_image_url: '/images/plant-production/rotala-macrandra-in-field.jpg',
+    short_description:
+      'Deep scarlet broad-leaved Rotala macrandra thriving under intense tropical nursery sunshine.',
+    full_description:
+      'Rotala macrandra cultivated across sunlit Ceylon production basins develops vivid crimson foliage and sturdy rooting systems.',
+    origin: 'Sri Lanka Field Cultivation (India)',
+    growth_rate: 'Medium',
+    plant_height: '20 - 40 cm',
+    light_demand: 'High',
+    co2_requirement: 'Required',
+    temperature_range: '22 - 28 °C',
+    placement: 'Nursery Field / Midground to Background',
+    care_instructions:
+      'Grown in mineral-balanced flooded beds under full Ceylon sunlight.',
+    is_featured: true,
+  }),
+  makePlant({
+    id: 'p1000000-0000-0000-0000-000000000107',
+    category_id: CAT_PRODUCTION,
+    slug: 'rotala-rotundifolia-red-production',
+    name: "Dwarf rotala 'Red'",
+    scientific_name: "Rotala rotundifolia 'Red'",
+    main_image_url: '/images/plant-production/rotala-rotundifolia-red-field.jpg',
+    short_description:
+      'Dense creeping round-leaved Rotala mats propagated across irrigated field plots.',
+    full_description:
+      "Rotala rotundifolia 'Red' propagated outdoors establishes vigorous densely branched colonies ready to transition into radiant submersed red stems.",
+    origin: 'Sri Lanka Field Cultivation (Southeast Asia)',
+    growth_rate: 'Fast',
+    plant_height: '20 - 45 cm',
+    light_demand: 'Medium to High',
+    co2_requirement: 'Optional',
+    temperature_range: '20 - 28 °C',
+    placement: 'Nursery Field / Background',
+    care_instructions:
+      'Harvested regularly for thick uniform bunch and potted export stock.',
+  }),
+  // Needs Manual Verification (kept unpublished: non-Excel species or mixed-species overview photos)
+  makePlant({
+    id: 'p1000000-0000-0000-0000-000000000108',
+    category_id: CAT_PRODUCTION,
+    slug: 'mayaca-fluviatilis-production-review',
+    name: 'Needs Manual Verification - Mayaca fluviatilis in Field',
+    scientific_name: 'Needs Manual Verification',
+    main_image_url: '/images/manual-verification/prod-mayaca-fluviatilis-field.jpg',
+    short_description:
+      'Needs Manual Verification: Mayaca fluviatilis does not appear in the Excel list (Excel lists WP167 Mayaca sellowiniana and WP168 Mayaca vandelii).',
+    origin: 'South America',
+    is_featured: false,
+    is_published: false,
+  }),
+  makePlant({
+    id: 'p1000000-0000-0000-0000-000000000109',
+    category_id: CAT_PRODUCTION,
+    slug: 'rotala-varieties-field-review',
+    name: 'Needs Manual Verification - Rotala Varieties Field',
+    scientific_name: 'Needs Manual Verification',
+    main_image_url: '/images/manual-verification/prod-rotala-varieties-field.jpg',
+    short_description:
+      'Needs Manual Verification: multi-species nursery field overview containing multiple unnamed Rotala varieties.',
+    origin: 'Sri Lanka',
+    is_featured: false,
+    is_published: false,
+  }),
+  makePlant({
+    id: 'p1000000-0000-0000-0000-000000000110',
+    category_id: CAT_PRODUCTION,
+    slug: 'rotala-varieties-in-production-field-review',
+    name: 'Needs Manual Verification - Rotala Varieties in Production Field',
+    scientific_name: 'Needs Manual Verification',
+    main_image_url: '/images/manual-verification/prod-rotala-varieties-production-field.jpg',
+    short_description:
+      'Needs Manual Verification: terraced cultivation overview showing multiple mixed Rotala species.',
+    origin: 'Sri Lanka',
+    is_featured: false,
+    is_published: false,
+  }),
+  makePlant({
+    id: 'p1000000-0000-0000-0000-000000000111',
+    category_id: CAT_PRODUCTION,
+    slug: 'submerse-plants-in-tanks-review',
+    name: 'Needs Manual Verification - Submerse Plants in Tanks',
+    scientific_name: 'Needs Manual Verification',
+    main_image_url: '/images/manual-verification/prod-submerse-plants-in-tanks.jpg',
+    short_description:
+      'Needs Manual Verification: multi-species submersed outdoor nursery tank overview.',
+    origin: 'Sri Lanka',
+    is_featured: false,
+    is_published: false,
+  }),
+]);
+
 const allPlants = [
   ...bunchPlants,
   ...pottedPlants,
   ...pondPlants,
   ...terrariumPlants,
   ...tissueCulturePlants,
+  ...productionPlants,
 ];
 
 // Verify uniqueness of IDs, slugs, per-category names, and published image paths

@@ -285,6 +285,7 @@ export default function AdminPlantsPage() {
                               plant.main_image_url?.includes("garden-pond-plants") ||
                               plant.main_image_url?.includes("plants-bunch") ||
                               plant.main_image_url?.includes("potted-plants") ||
+                              plant.main_image_url?.includes("plant-production") ||
                               plant.main_image_url?.includes("terrarium-plants")
                                 ? "object-contain p-1"
                                 : "object-cover"

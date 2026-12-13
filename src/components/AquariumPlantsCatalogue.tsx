@@ -99,7 +99,17 @@ export default function AquariumPlantsCatalogue({
             99;
           if (orderA !== orderB) return orderA - orderB;
         }
-        return a.name.localeCompare(b.name, "en", { sensitivity: "base" });
+        const slugA = a.category?.slug;
+        const slugB = b.category?.slug;
+        const keyA =
+          slugA === "garden-pond-plants" || slugA === "plant-production"
+            ? a.scientific_name || a.name
+            : a.name;
+        const keyB =
+          slugB === "garden-pond-plants" || slugB === "plant-production"
+            ? b.scientific_name || b.name
+            : b.name;
+        return keyA.localeCompare(keyB, "en", { sensitivity: "base" });
       });
   }, [plants, categories, selectedCategory, searchQuery]);
 

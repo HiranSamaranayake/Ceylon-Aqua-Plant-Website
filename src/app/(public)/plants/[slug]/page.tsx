@@ -128,6 +128,8 @@ export default async function PlantDetailPage({ params }: PlantDetailProps) {
     plant.category?.slug === "plants-bunch" ||
     plant.main_image_url?.includes("potted-plants") ||
     plant.category?.slug === "potted-plants" ||
+    plant.main_image_url?.includes("plant-production") ||
+    plant.category?.slug === "plant-production" ||
     plant.main_image_url?.includes("terrarium-plants") ||
     plant.category?.slug === "terrarium-plants";
 

@@ -236,6 +236,7 @@ export default function AdminCategoriesPage() {
                               cat.image_url?.includes("garden-pond-plants") ||
                               cat.image_url?.includes("plants-bunch") ||
                               cat.image_url?.includes("potted-plants") ||
+                              cat.image_url?.includes("plant-production") ||
                               cat.image_url?.includes("terrarium-plants")
                                 ? "object-contain p-1"
                                 : "object-cover"

@@ -93,7 +93,7 @@ const FLOATING_PLANTS: FloatingPlantItem[] = [
     scientificName: "Aeschynomeme fluitans (Mimosa)",
     category: "Garden-Pond Plants",
     highlight: "Sensitive Surface Flora",
-    imageUrl: "/images/garden-pond-plants/water-mimosa-neptunia-oleracea.jpg",
+    imageUrl: "/images/garden-pond-plants/aeschynomeme-fluitans.jpg",
     href: "/aquarium-plants/garden-pond-plants",
     floatClass: "animate-float-2",
   },

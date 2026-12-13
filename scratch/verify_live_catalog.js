@@ -30,15 +30,16 @@ function decodeHtml(str) {
 
 function extractCards(html) {
   const cards = [];
-  // Match scientific name + h3 Common Name link in PlantCard
   const regex =
-    /<p class="[^"]*font-serif italic[^"]*"[^>]*>([^<]+)<\/p>\s*<h3[^>]*>\s*<a[^>]*href="\/plants\/([^"]+)"[^>]*>([^<]+)<\/a><\/h3>/g;
+    /<p class="([^"]*font-serif italic[^"]*)"[^>]*>([^<]+)<\/p>\s*<h3 class="([^"]*)"[^>]*>\s*<a[^>]*href="\/plants\/([^"]+)"[^>]*>([^<]+)<\/a><\/h3>/g;
   let m;
   while ((m = regex.exec(html)) !== null) {
     cards.push({
-      scientificName: decodeHtml(m[1].trim()),
-      slug: m[2],
-      name: decodeHtml(m[3].trim()),
+      sciClass: m[1],
+      scientificName: decodeHtml(m[2].trim()),
+      nameClass: m[3],
+      slug: m[4],
+      name: decodeHtml(m[5].trim()),
     });
   }
   return cards;
@@ -50,11 +51,12 @@ function extractCards(html) {
     { path: '/about', label: 'About' },
     { path: '/gallery', label: 'Gallery' },
     { path: '/video', label: 'Video' },
-    { path: '/aquarium-plants', label: 'All Plants', expectedCount: 55 },
-    { path: '/aquarium-plants/plants-bunch', label: 'Plants Bunch', expectedCount: 10 },
-    { path: '/aquarium-plants/potted-plants', label: 'Potted Plants', expectedCount: 29 },
-    { path: '/aquarium-plants/garden-pond-plants', label: 'Garden-Pond Plants', expectedCount: 7 },
-    { path: '/aquarium-plants/tissue-culture', label: 'Tissue Culture', expectedCount: 9 },
+    { path: '/aquarium-plants', label: 'All Plants', expectedCount: 63 },
+    { path: '/aquarium-plants/plants-bunch', label: 'Plants Bunch', expectedCount: 10, sortBy: 'name' },
+    { path: '/aquarium-plants/potted-plants', label: 'Potted Plants', expectedCount: 29, sortBy: 'name' },
+    { path: '/aquarium-plants/garden-pond-plants', label: 'Garden-Pond Plants', expectedCount: 8, sortBy: 'scientificName', boldNormal: true },
+    { path: '/aquarium-plants/tissue-culture', label: 'Tissue Culture', expectedCount: 9, sortBy: 'name' },
+    { path: '/aquarium-plants/plant-production', label: 'Plant Production', expectedCount: 7, sortBy: 'scientificName', boldNormal: true },
     { path: '/aquarium-plants/other-products', label: 'Other Products', expectedCount: 0 },
   ];
 
@@ -94,20 +96,35 @@ function extractCards(html) {
         console.log(`PASS ${r.path}: ${cards.length} cards`);
       }
 
-      if (r.path !== '/aquarium-plants' && cards.length > 1) {
-        const names = cards.map((c) => c.name);
-        const sorted = [...names].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
-        if (JSON.stringify(names) !== JSON.stringify(sorted)) {
-          console.error(`FAIL ${r.path}: cards are NOT sorted A-Z`, names);
+      if (r.sortBy && cards.length > 1) {
+        const vals = cards.map((c) => c[r.sortBy]);
+        const sorted = [...vals].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }));
+        if (JSON.stringify(vals) !== JSON.stringify(sorted)) {
+          console.error(`FAIL ${r.path}: cards are NOT sorted A-Z by ${r.sortBy}`, vals);
           failures++;
         } else {
-          console.log(`PASS ${r.path}: A-Z order verified`);
+          console.log(`PASS ${r.path}: A-Z order (${r.sortBy}) verified`);
         }
 
-        const uniqueNames = new Set(names.map((n) => n.toLowerCase()));
-        if (uniqueNames.size !== names.length) {
-          console.error(`FAIL ${r.path}: duplicate names detected!`);
+        const uniqueVals = new Set(vals.map((n) => n.toLowerCase()));
+        if (uniqueVals.size !== vals.length) {
+          console.error(`FAIL ${r.path}: duplicate ${r.sortBy} values detected!`);
           failures++;
+        }
+      }
+
+      if (r.boldNormal) {
+        const badTypo = cards.filter(
+          (c) =>
+            !c.sciClass.includes('text-[15px] xs:text-base sm:text-lg') ||
+            !c.sciClass.includes('font-bold') ||
+            !c.nameClass.includes('text-xs xs:text-[13px] sm:text-sm')
+        );
+        if (badTypo.length > 0) {
+          console.error(`FAIL ${r.path}: bold prominent typography mismatch on ${badTypo.length} cards`);
+          failures++;
+        } else {
+          console.log(`PASS ${r.path}: bold normal name > smaller common name classes verified`);
         }
       }
     } else {
@@ -122,6 +139,10 @@ function extractCards(html) {
     '/plants/ludwigia-glandulosa-in-vitro',
     '/plants/hygrophila-stricta-bunch',
     '/plants/asian-hooded-fern-salvinia-cucullata',
+    '/plants/mayaca-fluviatilis-production-review',
+    '/plants/rotala-varieties-field-review',
+    '/plants/rotala-varieties-in-production-field-review',
+    '/plants/submerse-plants-in-tanks-review',
   ];
   for (const hr of hiddenRoutes) {
     const res = await fetchUrl(hr);
@@ -133,12 +154,12 @@ function extractCards(html) {
     }
   }
 
-  // Sample detail pages checking both Common Name and Scientific Name
+  // Sample detail pages checking both Normal Name and Common Name
   const detailRoutes = [
-    { path: '/plants/alternanthera-lilacina-bunch', expect: ["Alternanthera 'Lila'", 'Alternanthera lilacina'] },
-    { path: '/plants/cabomba-aquatica-potted', expect: ['Yellow Cabomba', 'Cabomba aquatica'] },
+    { path: '/plants/water-primrose-ludwigia-adscendens', expect: ['creeping primrose-willow', 'Ludwigia helminthorhitza'] },
     { path: '/plants/water-mimosa-neptunia-oleracea', expect: ['Giant water sensitive plant', 'Aeschynomeme fluitans (Mimosa)'] },
-    { path: '/plants/alternanthera-reineckii-mini', expect: ['Alternanthera reineckii minor', "Alternanthera reineckii 'Mini'"] },
+    { path: '/plants/bacopa-caroliniana-production', expect: ['Blue Water Hyssop', 'Bacopa caroliniana'] },
+    { path: '/plants/rotala-macrandra-production', expect: ['Giant Red Rotala', 'Rotala macrandra'] },
   ];
   for (const dr of detailRoutes) {
     const res = await fetchUrl(dr.path);
@@ -148,7 +169,7 @@ function extractCards(html) {
       console.error(`FAIL ${dr.path}: status=${res.status}, missing one of ${JSON.stringify(dr.expect)}`);
       failures++;
     } else {
-      console.log(`PASS ${dr.path}: verified Common & Scientific Name`);
+      console.log(`PASS ${dr.path}: verified Normal & Common Name`);
     }
   }
 

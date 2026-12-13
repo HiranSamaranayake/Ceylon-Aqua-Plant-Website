@@ -80,7 +80,7 @@ export default async function AboutPage() {
           <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
             <div className="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md hover:shadow-xl border-2 border-[#34C759]/40 hover:border-[#0B7A0B] hover:-translate-y-1.5 mt-4 sm:mt-8 bg-white transition-all duration-300 ease-out motion-reduce:transform-none">
               <SafeImage
-                src="/images/garden-pond-plants/water-mimosa-neptunia-oleracea.jpg"
+                src="/images/garden-pond-plants/aeschynomeme-fluitans.jpg"
                 alt="Aquatic plant propagation basin"
                 fallbackText="Aquatic plant propagation basin"
                 fill
