@@ -303,11 +303,26 @@ export default function AdminContactManagementPage() {
                     )}
                   </div>
 
-                  {inq.plant_reference && (
-                    <span className="inline-block mt-1 text-[10px] font-semibold bg-[#0B7A0B] text-white px-2 py-0.5 rounded">
-                      Ref: {inq.plant_reference}
-                    </span>
-                  )}
+                  <div className="flex flex-wrap items-center gap-1.5 mt-1">
+                    {inq.plant_reference && (
+                      <span className="inline-block text-[10px] font-semibold bg-[#0B7A0B] text-white px-2 py-0.5 rounded">
+                        Ref: {inq.plant_reference}
+                      </span>
+                    )}
+                    {inq.email_status && (
+                      <span
+                        className={`inline-block text-[10px] font-semibold px-2 py-0.5 rounded ${
+                          inq.email_status === "sent"
+                            ? "bg-emerald-100 text-emerald-800"
+                            : inq.email_status === "failed"
+                            ? "bg-red-100 text-red-700"
+                            : "bg-amber-100 text-amber-800"
+                        }`}
+                      >
+                        Email: {inq.email_status}
+                      </span>
+                    )}
+                  </div>
 
                   <p className="text-xs font-semibold text-[#0B7A0B] mt-2">{inq.subject}</p>
                   <p className="text-xs text-[#0A2D5B] mt-1 whitespace-pre-wrap leading-relaxed">{inq.message}</p>

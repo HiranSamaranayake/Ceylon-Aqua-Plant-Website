@@ -115,6 +115,8 @@ export interface WebsiteSettings {
   core_values: { title: string; description: string }[];
 }
 
+export type ContactEmailStatus = "pending" | "sent" | "failed";
+
 export interface ContactInquiry {
   id: string;
   full_name: string;
@@ -123,6 +125,9 @@ export interface ContactInquiry {
   subject: string;
   message: string;
   plant_reference?: string;
+  email_status?: ContactEmailStatus;
+  email_error?: string | null;
+  client_submission_id?: string | null;
   is_read: boolean;
   created_at?: string;
 }

@@ -132,6 +132,9 @@ CREATE TABLE IF NOT EXISTS public.contact_inquiries (
     subject TEXT NOT NULL,
     message TEXT NOT NULL,
     plant_reference TEXT,
+    email_status TEXT NOT NULL DEFAULT 'pending' CHECK (email_status IN ('pending', 'sent', 'failed')),
+    email_error TEXT,
+    client_submission_id TEXT UNIQUE,
     is_read BOOLEAN DEFAULT false,
     created_at TIMESTAMPTZ DEFAULT NOW()
 );

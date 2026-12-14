@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured } from "./supabase";
+import { supabaseAdmin, isSupabaseAdminConfigured } from "./supabase-admin";
 import {
   PlantCategory,
   Plant,
@@ -8,6 +9,7 @@ import {
   DocumentItem,
   WebsiteSettings,
   ContactInquiry,
+  ContactEmailStatus,
 } from "@/types";
 
 // =========================================================================
@@ -2851,35 +2853,158 @@ export async function saveWebsiteSettings(settings: Partial<WebsiteSettings>): P
 }
 
 export async function getContactInquiries(): Promise<ContactInquiry[]> {
-  if (isSupabaseConfigured && supabase) {
-    const { data } = await supabase.from("contact_inquiries").select("*").order("created_at", { ascending: false });
+  const client = isSupabaseAdminConfigured && supabaseAdmin ? supabaseAdmin : supabase;
+  if (isSupabaseConfigured && client) {
+    const { data } = await client.from("contact_inquiries").select("*").order("created_at", { ascending: false });
     if (data) return data;
   }
   return inquiriesStore;
 }
 
-export async function createContactInquiry(
-  inquiry: Omit<ContactInquiry, "id" | "created_at" | "is_read">
-): Promise<ContactInquiry> {
-  const newInq: ContactInquiry = {
-    ...inquiry,
-    id: `inq-${Date.now()}`,
-    is_read: false,
-    created_at: new Date().toISOString(),
-  };
+export async function findContactInquiryBySubmissionId(
+  clientSubmissionId: string
+): Promise<ContactInquiry | null> {
+  if (!clientSubmissionId) return null;
 
-  if (isSupabaseConfigured && supabase) {
-    const { data } = await supabase.from("contact_inquiries").insert([newInq]).select().single();
-    if (data) return data;
+  if (isSupabaseConfigured && isSupabaseAdminConfigured && supabaseAdmin) {
+    const { data, error } = await supabaseAdmin
+      .from("contact_inquiries")
+      .select("*")
+      .eq("client_submission_id", clientSubmissionId)
+      .maybeSingle();
+    if (!error && data) return data;
   }
 
+  return inquiriesStore.find((i) => i.client_submission_id === clientSubmissionId) || null;
+}
+
+export async function createContactInquiry(
+  inquiry: Omit<ContactInquiry, "id" | "created_at" | "is_read">
+): Promise<ContactInquiry & { persisted_to_supabase?: boolean }> {
+  // Prevent duplicate records when a customer retries a failed email submission
+  if (inquiry.client_submission_id) {
+    const existing = await findContactInquiryBySubmissionId(inquiry.client_submission_id);
+    if (existing) {
+      return existing;
+    }
+  }
+
+  const now = new Date().toISOString();
+  const basePayload = {
+    full_name: inquiry.full_name,
+    email: inquiry.email,
+    phone: inquiry.phone || null,
+    subject: inquiry.subject,
+    message: inquiry.message,
+    plant_reference: inquiry.plant_reference || null,
+    is_read: false,
+    created_at: now,
+  };
+
+  const extendedPayload = {
+    ...basePayload,
+    email_status: inquiry.email_status || ("pending" as ContactEmailStatus),
+    email_error: inquiry.email_error || null,
+    client_submission_id: inquiry.client_submission_id || null,
+  };
+
+  if (isSupabaseConfigured && isSupabaseAdminConfigured && supabaseAdmin) {
+    const { data, error } = await supabaseAdmin
+      .from("contact_inquiries")
+      .insert([extendedPayload])
+      .select()
+      .single();
+
+    if (!error && data) {
+      return { ...data, persisted_to_supabase: true };
+    }
+
+    // Fallback if database schema hasn't run the optional email_status column migration yet
+    if (error?.code === "42703" || error?.message?.includes("column")) {
+      const { data: legacyData, error: legacyErr } = await supabaseAdmin
+        .from("contact_inquiries")
+        .insert([basePayload])
+        .select()
+        .single();
+      if (!legacyErr && legacyData) {
+        return {
+          ...legacyData,
+          email_status: extendedPayload.email_status,
+          client_submission_id: extendedPayload.client_submission_id,
+          persisted_to_supabase: true,
+        };
+      }
+    }
+  } else if (isSupabaseConfigured && supabase) {
+    // RLS allows public INSERT WITH CHECK (true) without public SELECT
+    const { error } = await supabase.from("contact_inquiries").insert([extendedPayload]);
+    if (!error) {
+      const stored: ContactInquiry & { persisted_to_supabase?: boolean } = {
+        ...inquiry,
+        id: `inq-${Date.now()}`,
+        is_read: false,
+        email_status: extendedPayload.email_status,
+        created_at: now,
+        persisted_to_supabase: true,
+      };
+      inquiriesStore.unshift(stored);
+      return stored;
+    }
+    const { error: legacyErr } = await supabase.from("contact_inquiries").insert([basePayload]);
+    if (!legacyErr) {
+      const stored: ContactInquiry & { persisted_to_supabase?: boolean } = {
+        ...inquiry,
+        id: `inq-${Date.now()}`,
+        is_read: false,
+        email_status: extendedPayload.email_status,
+        created_at: now,
+        persisted_to_supabase: true,
+      };
+      inquiriesStore.unshift(stored);
+      return stored;
+    }
+  }
+
+  const newInq: ContactInquiry & { persisted_to_supabase?: boolean } = {
+    ...inquiry,
+    id: `inq-${Date.now()}`,
+    email_status: extendedPayload.email_status,
+    email_error: extendedPayload.email_error,
+    client_submission_id: extendedPayload.client_submission_id,
+    is_read: false,
+    created_at: now,
+    persisted_to_supabase: false,
+  };
   inquiriesStore.unshift(newInq);
   return newInq;
 }
 
+export async function updateContactInquiryEmailStatus(
+  id: string,
+  emailStatus: ContactEmailStatus,
+  emailError: string | null = null
+): Promise<void> {
+  if (isSupabaseConfigured && isSupabaseAdminConfigured && supabaseAdmin) {
+    const { error } = await supabaseAdmin
+      .from("contact_inquiries")
+      .update({ email_status: emailStatus, email_error: emailError })
+      .eq("id", id);
+    if (error && error.code !== "42703") {
+      console.error("Failed updating inquiry email_status in Supabase:", error.message);
+    }
+  }
+
+  const inq = inquiriesStore.find((i) => i.id === id);
+  if (inq) {
+    inq.email_status = emailStatus;
+    inq.email_error = emailError;
+  }
+}
+
 export async function markInquiryRead(id: string): Promise<boolean> {
-  if (isSupabaseConfigured && supabase) {
-    await supabase.from("contact_inquiries").update({ is_read: true }).eq("id", id);
+  const client = isSupabaseAdminConfigured && supabaseAdmin ? supabaseAdmin : supabase;
+  if (isSupabaseConfigured && client) {
+    await client.from("contact_inquiries").update({ is_read: true }).eq("id", id);
   }
   const inq = inquiriesStore.find(i => i.id === id);
   if (inq) inq.is_read = true;
