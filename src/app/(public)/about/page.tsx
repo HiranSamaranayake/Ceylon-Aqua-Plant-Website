@@ -27,7 +27,7 @@ export default async function AboutPage() {
     <div className="bg-[#F8FAFC] min-h-screen">
       {/* Header Banner - Fresh Light Blue & Green Theme */}
       <section className="bg-gradient-to-r from-[#EFF6FF] via-[#F0FDF4]/70 to-[#EFF6FF] py-10 sm:py-16 md:py-20 border-b border-[#34C759]/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#34C759]/30 text-[#0B7A0B] text-xs font-bold uppercase tracking-wider mb-2.5 sm:mb-3">
             <Building2 className="w-3.5 h-3.5" />
             <span>Company Profile</span>
@@ -77,8 +77,8 @@ export default async function AboutPage() {
           </div>
 
           {/* Right Imagery with Smooth Hover Zoom */}
-          <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4">
-            <div className="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md hover:shadow-xl border-2 border-[#34C759]/40 hover:border-[#0B7A0B] hover:-translate-y-1.5 mt-4 sm:mt-8 bg-white transition-all duration-300 ease-out motion-reduce:transform-none">
+          <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-4 pt-2 sm:pt-0">
+            <div className="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md hover:shadow-xl border-2 border-[#34C759]/40 hover:border-[#0B7A0B] hover:-translate-y-1.5 mt-3 sm:mt-8 bg-white transition-all duration-300 ease-out motion-reduce:transform-none">
               <SafeImage
                 src="/images/garden-pond-plants/aeschynomeme-fluitans.jpg"
                 alt="Aquatic plant propagation basin"
@@ -88,7 +88,7 @@ export default async function AboutPage() {
                 className="object-cover group-hover:scale-108 transition-transform duration-300 ease-out"
               />
             </div>
-            <div className="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md hover:shadow-xl border-2 border-[#34C759]/40 hover:border-[#0B7A0B] hover:-translate-y-1.5 -mt-2 sm:-mt-4 bg-white transition-all duration-300 ease-out motion-reduce:transform-none">
+            <div className="group relative aspect-[3/4] rounded-2xl overflow-hidden shadow-md hover:shadow-xl border-2 border-[#34C759]/40 hover:border-[#0B7A0B] hover:-translate-y-1.5 mt-0 sm:-mt-4 bg-white transition-all duration-300 ease-out motion-reduce:transform-none">
               <SafeImage
                 src="/images/tissue-culture/alternanthera-reineckii-mini-cup.jpg"
                 alt="Sterile tissue culture laboratory container"

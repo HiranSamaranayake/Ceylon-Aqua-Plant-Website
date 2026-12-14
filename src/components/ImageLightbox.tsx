@@ -81,7 +81,7 @@ export default function ImageLightbox({
       )}
 
       {/* Main Photo Container */}
-      <div className="relative w-full max-w-5xl h-[75vh] xs:h-[80vh] sm:h-[85vh] px-2 sm:px-4 flex flex-col items-center justify-center">
+      <div className="relative w-full max-w-5xl h-[70vh] xs:h-[78vh] sm:h-[85vh] px-12 sm:px-16 flex flex-col items-center justify-center">
         <div className="relative w-full h-full">
           <Image
             src={current.image_url}

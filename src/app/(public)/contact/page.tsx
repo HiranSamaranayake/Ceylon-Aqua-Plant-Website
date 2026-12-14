@@ -39,7 +39,7 @@ export default async function ContactPage({
     <div className="bg-[#F8FAFC] min-h-screen">
       {/* Header Banner - Fresh Light Blue & Green Theme */}
       <section className="bg-gradient-to-r from-[#EFF6FF] via-[#F0FDF4]/70 to-[#EFF6FF] py-10 sm:py-16 md:py-20 border-b border-[#34C759]/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <FadeIn direction="up">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#34C759]/30 text-[#0B7A0B] text-xs font-bold uppercase tracking-wider mb-2.5 sm:mb-3">
               <MessageCircle className="w-3.5 h-3.5" />
@@ -73,13 +73,13 @@ export default async function ContactPage({
                     <div className="p-2.5 rounded-xl bg-[#F0FDF4] text-[#0B7A0B] shrink-0 mt-0.5">
                       <Phone className="w-4 h-4" />
                     </div>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <span className="block text-xs font-bold text-[#6B7280] uppercase tracking-wider">
                         Telephone Support
                       </span>
                       <a
                         href={`tel:${settings.phone.startsWith("+") ? settings.phone.replace(/\s+/g, "") : `+94${settings.phone.replace(/^0/, "").replace(/\s+/g, "")}`}`}
-                        className="text-base font-bold text-[#0A2D5B] hover:text-[#0B7A0B] transition-colors"
+                        className="text-sm sm:text-base font-bold text-[#0A2D5B] hover:text-[#0B7A0B] transition-colors break-words"
                       >
                         {settings.phone}
                       </a>
@@ -91,7 +91,7 @@ export default async function ContactPage({
                     <div className="p-2.5 rounded-xl bg-emerald-50 text-[#25D366] shrink-0 mt-0.5">
                       <MessageCircle className="w-4 h-4" />
                     </div>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <span className="block text-xs font-bold text-[#6B7280] uppercase tracking-wider">
                         Direct WhatsApp
                       </span>
@@ -99,7 +99,7 @@ export default async function ContactPage({
                         href={`https://wa.me/${settings.whatsapp.trim().startsWith("+") ? settings.whatsapp.replace(/[^0-9]/g, "") : settings.whatsapp.trim().startsWith("0") ? `94${settings.whatsapp.trim().slice(1).replace(/[^0-9]/g, "")}` : settings.whatsapp.replace(/[^0-9]/g, "")}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-base font-bold text-[#0A2D5B] hover:text-[#25D366] transition-colors"
+                        className="text-sm sm:text-base font-bold text-[#0A2D5B] hover:text-[#25D366] transition-colors break-words"
                       >
                         {settings.whatsapp}
                       </a>
@@ -111,13 +111,13 @@ export default async function ContactPage({
                     <div className="p-2.5 rounded-xl bg-[#F0FDF4] text-[#0B7A0B] shrink-0 mt-0.5">
                       <Mail className="w-4 h-4" />
                     </div>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <span className="block text-xs font-bold text-[#6B7280] uppercase tracking-wider">
                         Official Email
                       </span>
                       <a
                         href={`mailto:${settings.email}`}
-                        className="text-base font-bold text-[#0A2D5B] hover:text-[#0B7A0B] transition-colors break-all"
+                        className="text-sm sm:text-base font-bold text-[#0A2D5B] hover:text-[#0B7A0B] transition-colors break-all"
                       >
                         {settings.email}
                       </a>
@@ -129,11 +129,11 @@ export default async function ContactPage({
                     <div className="p-2.5 rounded-xl bg-[#F8FAFC] text-[#0A2D5B] shrink-0 mt-0.5 border border-[#E5E7EB]">
                       <MapPin className="w-4 h-4" />
                     </div>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <span className="block text-xs font-bold text-[#6B7280] uppercase tracking-wider">
                         Nursery & Headquarters
                       </span>
-                      <p className="text-sm font-medium text-[#0A2D5B] leading-snug">
+                      <p className="text-xs sm:text-sm font-medium text-[#0A2D5B] leading-snug break-words">
                         {settings.address}
                       </p>
                     </div>
@@ -144,7 +144,7 @@ export default async function ContactPage({
                     <div className="p-2.5 rounded-xl bg-[#F8FAFC] text-[#6B7280] shrink-0 mt-0.5">
                       <Clock className="w-4 h-4" />
                     </div>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <span className="block text-xs font-bold text-[#6B7280] uppercase tracking-wider">
                         Nursery Operating Hours
                       </span>
@@ -165,7 +165,7 @@ export default async function ContactPage({
                 <p className="text-xs text-[#6B7280]">
                   Follow our official accounts for recent nursery harvest updates and new aquatic varieties.
                 </p>
-                <div className="flex items-center gap-3 pt-2">
+                <div className="flex items-center flex-wrap gap-3 pt-2">
                   <a
                     href={settings.facebook_url || "https://www.facebook.com/share/193MN65SYH/"}
                     target="_blank"
@@ -250,7 +250,7 @@ export default async function ContactPage({
               </div>
             </div>
 
-            <div className="relative w-full h-[360px] sm:h-[440px] md:h-[500px] bg-[#EFF6FF]/30">
+            <div className="relative w-full h-[260px] xs:h-[320px] sm:h-[420px] md:h-[500px] bg-[#EFF6FF]/30">
               <iframe
                 src={settings.map_embed_url || "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.2721869871183!2d80.0368176!3d6.859114!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2524cefa2cf93%3A0x1cecfffdbf82a3f9!2sCeylon%20Aqua%20Plants%20(%20Aquarium%20Plants%20Export%20Company%20)!5e0!3m2!1sen!2slk!4v1700000000000!5m2!1sen!2slk"}
                 title="Ceylon Aqua Plants (Aquarium Plants Export Company) Google Map Location"

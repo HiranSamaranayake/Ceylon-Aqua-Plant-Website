@@ -61,11 +61,11 @@ export default function Footer() {
 
       {/* Main Footer Links */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 sm:gap-10">
 
           {/* Col 1 & 2: Brand Information */}
-          <div className="sm:col-span-2 space-y-4">
-            <Link href="/" className="flex items-center gap-3 group inline-block">
+          <div className="sm:col-span-2 md:col-span-3 lg:col-span-2 space-y-4">
+            <Link href="/" className="inline-flex items-center gap-3 group">
               <div className="w-12 h-12 rounded-full border border-white/20 bg-white flex items-center justify-center overflow-hidden shadow-xs shrink-0">
                 <Image
                   src="/logo.png"
@@ -87,7 +87,7 @@ export default function Footer() {
             <p className="text-xs sm:text-sm text-[#E5E7EB] leading-relaxed max-w-sm">
               Dedicated grower and showcase provider of premium tropical aquatic plants, tissue-culture varieties, and natural pond flora organically cultivated under Sri Lanka&apos;s natural year-round sunshine.
             </p>
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex items-center flex-wrap gap-3 pt-2">
               <a
                 href="https://www.facebook.com/share/193MN65SYH/"
                 target="_blank"
@@ -183,14 +183,14 @@ export default function Footer() {
           </div>
 
           {/* Col 5: Contact Coordinates */}
-          <div>
+          <div className="sm:col-span-2 md:col-span-1 min-w-0">
             <h3 className="text-xs font-bold uppercase tracking-wider text-white mb-3">
               Contact Details
             </h3>
             <ul className="space-y-3 text-xs text-[#E5E7EB]">
-              <li className="flex items-start gap-2.5">
+              <li className="flex items-start gap-2.5 min-w-0">
                 <MapPin className="w-4 h-4 text-[#F7C600] shrink-0 mt-0.5" />
-                <span className="leading-relaxed">No: 36/24, Sampath Pedesa, Lionel Jayasinghe Mawatha, Godagama, Homagama, Colombo , Srilanka</span>
+                <span className="leading-relaxed break-words">No: 36/24, Sampath Pedesa, Lionel Jayasinghe Mawatha, Godagama, Homagama, Colombo , Srilanka</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#F7C600] shrink-0" />

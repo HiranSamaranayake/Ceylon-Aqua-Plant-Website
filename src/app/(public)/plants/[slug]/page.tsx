@@ -199,7 +199,7 @@ export default async function PlantDetailPage({ params }: PlantDetailProps) {
             </div>
 
             {/* Quality Assurance Strip */}
-            <div className="p-4 rounded-2xl bg-[#F0FDF4] border-2 border-[#34C759]/40 flex items-center justify-between text-xs text-[#0A2D5B] shadow-xs">
+            <div className="p-3.5 sm:p-4 rounded-2xl bg-[#F0FDF4] border-2 border-[#34C759]/40 flex flex-wrap items-center justify-between gap-2 text-xs text-[#0A2D5B] shadow-xs">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#0B7A0B]" />
                 <span className="font-bold">Ceylon Certified Nursery Cultivation</span>
@@ -225,8 +225,8 @@ export default async function PlantDetailPage({ params }: PlantDetailProps) {
             </div>
 
             {/* Quick Specs Grid */}
-            <div className="p-6 rounded-2xl bg-white border-2 border-[#34C759]/40 shadow-md hover:shadow-lg transition-all duration-300 ease-out">
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
+            <div className="p-4 sm:p-6 rounded-2xl bg-white border-2 border-[#34C759]/40 shadow-md hover:shadow-lg transition-all duration-300 ease-out">
+              <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 gap-4 text-xs">
                 {plant.placement && (
                   <div className="space-y-1">
                     <span className="text-[#6B7280] flex items-center gap-1 font-medium">
@@ -276,7 +276,7 @@ export default async function PlantDetailPage({ params }: PlantDetailProps) {
                   </div>
                 )}
                 {plant.origin && (
-                  <div className="space-y-1 col-span-2">
+                  <div className="space-y-1 xs:col-span-2">
                     <span className="text-[#6B7280] flex items-center gap-1 font-medium">
                       <Globe className="w-3.5 h-3.5 text-[#0A2D5B]" /> Botanical Origin
                     </span>
@@ -358,7 +358,7 @@ export default async function PlantDetailPage({ params }: PlantDetailProps) {
               )}
             </div>
 
-            <div className="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 gap-3.5 xs:gap-4 sm:gap-6 lg:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
               {relatedPlants.map((rel) => (
                 <PlantCard key={rel.id} plant={rel} />
               ))}

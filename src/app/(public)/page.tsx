@@ -84,7 +84,7 @@ export default async function HomePage() {
 
               {/* Key Features Strip */}
               <FadeIn direction="up" delay={0.65}>
-                <div className="pt-6 sm:pt-8 border-t border-[#E5E7EB] grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-xs font-semibold text-[#0A2D5B]">
+                <div className="pt-6 sm:pt-8 border-t border-[#E5E7EB] grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-xs font-semibold text-[#0A2D5B]">
                   <div className="flex items-center gap-2">
                     <Sun className="w-4 h-4 text-[#F7C600] shrink-0" />
                     <span>Tropical Sunlight</span>
@@ -357,9 +357,9 @@ export default async function HomePage() {
           SECTION 6: CONTACT CTA BANNER - Crisp White Card on Light Green (#F0FDF4)
           ========================================================================= */}
       <section className="py-12 sm:py-16 md:py-20 bg-[#F0FDF4] border-t border-[#34C759]/20">
-        <div className="max-w-5xl mx-auto px-4">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <FadeIn direction="up">
-            <div className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 md:p-14 border-2 border-[#34C759]/40 text-center shadow-xl hover:shadow-2xl hover:border-[#0B7A0B] transition-all duration-300 ease-out space-y-4 sm:space-y-6">
+            <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-10 md:p-14 border-2 border-[#34C759]/40 text-center shadow-xl hover:shadow-2xl hover:border-[#0B7A0B] transition-all duration-300 ease-out space-y-4 sm:space-y-6">
               <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#EFF6FF] text-[#0B7A0B] border border-[#34C759]/25 flex items-center justify-center mx-auto shadow-xs">
                 <Leaf className="w-6 h-6 sm:w-7 sm:h-7" />
               </div>

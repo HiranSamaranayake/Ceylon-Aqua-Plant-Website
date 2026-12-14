@@ -44,6 +44,21 @@ export default function Navbar() {
     setMobilePlantsOpen(false);
   }, [pathname]);
 
+  // Prevent background scroll and allow Escape key to close mobile drawer
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleEsc);
+    };
+  }, [mobileMenuOpen]);
+
   const isAquariumPlantsActive = pathname.startsWith("/aquarium-plants") || pathname.startsWith("/plants");
 
   return (
@@ -85,8 +100,8 @@ export default function Navbar() {
               <div
                 className={`relative transition-all duration-300 ${
                   isScrolled
-                    ? "h-10 w-36 sm:h-12 sm:w-44 lg:h-12 lg:w-48 xl:h-14 xl:w-52"
-                    : "h-12 w-40 sm:h-14 sm:w-48 lg:h-14 lg:w-52 xl:h-16 xl:w-56"
+                    ? "h-10 w-32 xs:w-36 sm:h-12 sm:w-44 lg:h-11 lg:w-40 xl:h-14 xl:w-52"
+                    : "h-11 w-36 xs:h-12 xs:w-40 sm:h-14 sm:w-48 lg:h-12 lg:w-44 xl:h-16 xl:w-56"
                 }`}
               >
                 <Image
@@ -101,11 +116,11 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation Links - Poppins SemiBold (600) Font, Navy Blue Text with Dark Green Hover & Yellow Underline Active */}
-            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 min-w-0">
               {/* 1. Home */}
               <Link
                 href="/"
-                className={`relative px-2.5 xl:px-3.5 py-1.5 rounded-xl text-[15px] xl:text-[16px] font-poppins font-semibold transition-all duration-200 ${
+                className={`relative whitespace-nowrap px-2 xl:px-3.5 py-1.5 rounded-xl text-[14px] xl:text-[16px] font-poppins font-semibold transition-all duration-200 ${
                   pathname === "/"
                     ? "text-[#0B7A0B] after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-[2.5px] after:bg-[#F7C600] after:rounded-full bg-white/60 shadow-2xs"
                     : "text-[#0A2D5B] hover:text-[#0B7A0B] hover:bg-white/50"
@@ -122,7 +137,7 @@ export default function Navbar() {
               >
                 <Link
                   href="/aquarium-plants"
-                  className={`relative flex items-center gap-1.5 px-2.5 xl:px-3 py-1.5 rounded-xl text-[15px] xl:text-[16px] font-poppins font-semibold transition-all duration-200 ${
+                  className={`relative whitespace-nowrap flex items-center gap-1 xl:gap-1.5 px-2 xl:px-3 py-1.5 rounded-xl text-[14px] xl:text-[16px] font-poppins font-semibold transition-all duration-200 ${
                     isAquariumPlantsActive
                       ? "text-[#0B7A0B] after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-[2.5px] after:bg-[#F7C600] after:rounded-full bg-white/60 shadow-2xs"
                       : "text-[#0A2D5B] hover:text-[#0B7A0B] hover:bg-white/50"
@@ -130,7 +145,7 @@ export default function Navbar() {
                   aria-expanded={plantsDropdownOpen}
                 >
                   <span>Aquarium Plants</span>
-                  <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${plantsDropdownOpen ? "rotate-180 text-[#0B7A0B]" : isAquariumPlantsActive ? "text-[#0B7A0B]" : "text-[#6B7280]"}`} />
+                  <ChevronDown className={`w-4 h-4 shrink-0 transition-transform duration-200 ${plantsDropdownOpen ? "rotate-180 text-[#0B7A0B]" : isAquariumPlantsActive ? "text-[#0B7A0B]" : "text-[#6B7280]"}`} />
                 </Link>
 
                 {/* Dropdown Menu - Clean White Card with Yellow Highlights */}
@@ -181,7 +196,7 @@ export default function Navbar() {
               {/* 3. Gallery */}
               <Link
                 href="/gallery"
-                className={`relative px-2.5 xl:px-3 py-1.5 rounded-xl text-[15px] xl:text-[16px] font-poppins font-semibold transition-all duration-200 ${
+                className={`relative whitespace-nowrap px-2 xl:px-3 py-1.5 rounded-xl text-[14px] xl:text-[16px] font-poppins font-semibold transition-all duration-200 ${
                   pathname === "/gallery"
                     ? "text-[#0B7A0B] after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-[2.5px] after:bg-[#F7C600] after:rounded-full bg-white/60 shadow-2xs"
                     : "text-[#0A2D5B] hover:text-[#0B7A0B] hover:bg-white/50"
@@ -193,7 +208,7 @@ export default function Navbar() {
               {/* 4. Video */}
               <Link
                 href="/video"
-                className={`relative px-2.5 xl:px-3 py-1.5 rounded-xl text-[15px] xl:text-[16px] font-poppins font-semibold transition-all duration-200 ${
+                className={`relative whitespace-nowrap px-2 xl:px-3 py-1.5 rounded-xl text-[14px] xl:text-[16px] font-poppins font-semibold transition-all duration-200 ${
                   pathname === "/video"
                     ? "text-[#0B7A0B] after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-[2.5px] after:bg-[#F7C600] after:rounded-full bg-white/60 shadow-2xs"
                     : "text-[#0A2D5B] hover:text-[#0B7A0B] hover:bg-white/50"
@@ -205,7 +220,7 @@ export default function Navbar() {
               {/* 5. About */}
               <Link
                 href="/about"
-                className={`relative px-2.5 xl:px-3 py-1.5 rounded-xl text-[15px] xl:text-[16px] font-poppins font-semibold transition-all duration-200 ${
+                className={`relative whitespace-nowrap px-2 xl:px-3 py-1.5 rounded-xl text-[14px] xl:text-[16px] font-poppins font-semibold transition-all duration-200 ${
                   pathname === "/about"
                     ? "text-[#0B7A0B] after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-[2.5px] after:bg-[#F7C600] after:rounded-full bg-white/60 shadow-2xs"
                     : "text-[#0A2D5B] hover:text-[#0B7A0B] hover:bg-white/50"
@@ -217,7 +232,7 @@ export default function Navbar() {
               {/* 6. Contact */}
               <Link
                 href="/contact"
-                className={`relative px-2.5 xl:px-3 py-1.5 rounded-xl text-[15px] xl:text-[16px] font-poppins font-semibold transition-all duration-200 ${
+                className={`relative whitespace-nowrap px-2 xl:px-3 py-1.5 rounded-xl text-[14px] xl:text-[16px] font-poppins font-semibold transition-all duration-200 ${
                   pathname === "/contact"
                     ? "text-[#0B7A0B] after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-[2.5px] after:bg-[#F7C600] after:rounded-full bg-white/60 shadow-2xs"
                     : "text-[#0A2D5B] hover:text-[#0B7A0B] hover:bg-white/50"
@@ -231,7 +246,7 @@ export default function Navbar() {
             <div className="hidden lg:flex items-center gap-3 shrink-0">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-4 xl:px-5 py-2 xl:py-2.5 rounded-xl text-[14px] xl:text-[15px] font-poppins font-semibold bg-[#F7C600] hover:bg-[#E5B700] text-[#0A2D5B] border border-transparent shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 group shrink-0"
+                className="whitespace-nowrap inline-flex items-center gap-1.5 xl:gap-2 px-3.5 xl:px-5 py-2 xl:py-2.5 rounded-xl text-[13.5px] xl:text-[15px] font-poppins font-semibold bg-[#F7C600] hover:bg-[#E5B700] text-[#0A2D5B] border border-transparent shadow-xs hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300 group shrink-0"
               >
                 <span>Contact Us</span>
                 <ArrowRight className="w-4 h-4 text-[#0A2D5B] group-hover:translate-x-0.5 transition-transform" />
@@ -263,11 +278,11 @@ export default function Navbar() {
         {mobileMenuOpen && (
           <>
             <div
-              className="fixed inset-0 top-[60px] sm:top-[70px] bg-black/25 backdrop-blur-xs z-40 lg:hidden"
+              className="fixed inset-0 bg-black/25 backdrop-blur-xs z-40 lg:hidden"
               onClick={() => setMobileMenuOpen(false)}
               aria-hidden="true"
             />
-            <div className="relative z-50 lg:hidden bg-[#EFF6FF] border-b border-[#E5E7EB] px-4 pt-3 pb-6 space-y-1.5 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200 font-poppins max-h-[calc(100vh-75px)] overflow-y-auto">
+            <div className="relative z-50 lg:hidden bg-[#EFF6FF] border-b border-[#E5E7EB] px-4 pt-3 pb-6 space-y-1.5 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200 font-poppins max-h-[calc(100vh-70px)] overflow-y-auto">
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}

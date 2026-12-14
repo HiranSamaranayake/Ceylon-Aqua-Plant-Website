@@ -163,7 +163,7 @@ export default function FloatingImagesBanner() {
             <Link
               key={`${plant.id}-${index}`}
               href={plant.href}
-              className={`group shrink-0 block w-48 xs:w-52 sm:w-64 bg-white rounded-2xl overflow-hidden border-2 border-[#34C759]/40 hover:border-[#0B7A0B] shadow-md hover:shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition-all duration-300 ease-out motion-reduce:transform-none ${plant.floatClass}`}
+              className={`group shrink-0 block w-56 sm:w-64 bg-white rounded-2xl overflow-hidden border-2 border-[#34C759]/40 hover:border-[#0B7A0B] shadow-md hover:shadow-xl hover:-translate-y-2 hover:scale-[1.02] transition-all duration-300 ease-out motion-reduce:transform-none ${plant.floatClass}`}
             >
               {/* Plant Image Container */}
               <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#EFF6FF]/40 flex items-center justify-center">

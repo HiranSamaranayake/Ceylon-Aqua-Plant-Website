@@ -86,9 +86,9 @@ export default function PlantCard({
             <p
               className={`${
                 isPondOrProductionCategory
-                  ? "text-[15px] xs:text-base sm:text-lg font-bold leading-snug line-clamp-2"
+                  ? "text-[15px] xs:text-base sm:text-lg font-bold leading-snug line-clamp-2 break-words"
                   : isTargetFontHierarchyCategory
-                  ? "text-[15px] xs:text-base sm:text-lg leading-snug line-clamp-2"
+                  ? "text-[15px] xs:text-base sm:text-lg leading-snug line-clamp-2 break-words"
                   : "text-[11px] xs:text-xs truncate"
               } font-serif italic text-[#0B7A0B] mb-1`}
             >
@@ -102,7 +102,7 @@ export default function PlantCard({
               isTargetFontHierarchyCategory || isPondOrProductionCategory
                 ? "text-xs xs:text-[13px] sm:text-sm"
                 : "text-sm xs:text-base sm:text-lg"
-            } font-bold text-[#0A2D5B] group-hover:text-[#0B7A0B] transition-colors leading-snug font-display line-clamp-2`}
+            } font-bold text-[#0A2D5B] group-hover:text-[#0B7A0B] transition-colors leading-snug font-display line-clamp-2 break-words`}
           >
             <Link href={`/plants/${plant.slug}`}>
               {plant.name}
@@ -117,21 +117,21 @@ export default function PlantCard({
           {/* Key Plant Specifications */}
           <div className="mt-3 pt-2.5 border-t border-[#E5E7EB] flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] xs:text-[11px] text-[#6B7280]">
             {plant.placement && (
-              <div className="flex items-center gap-1 shrink-0" title={`Placement: ${plant.placement}`}>
+              <div className="flex items-center gap-1 min-w-0 shrink-0" title={`Placement: ${plant.placement}`}>
                 <Layers className="w-3 h-3 text-[#0B7A0B] shrink-0" />
-                <span className="truncate max-w-[100px]">{plant.placement}</span>
+                <span className="truncate max-w-[140px]">{plant.placement}</span>
               </div>
             )}
             {plant.light_demand && (
-              <div className="flex items-center gap-1 shrink-0" title={`Light: ${plant.light_demand}`}>
+              <div className="flex items-center gap-1 min-w-0 shrink-0" title={`Light: ${plant.light_demand}`}>
                 <Sun className="w-3 h-3 text-[#F7C600] shrink-0" />
-                <span className="truncate max-w-[100px]">{plant.light_demand}</span>
+                <span className="truncate max-w-[140px]">{plant.light_demand}</span>
               </div>
             )}
             {plant.growth_rate && (
-              <div className="flex items-center gap-1 shrink-0" title={`Growth: ${plant.growth_rate}`}>
+              <div className="flex items-center gap-1 min-w-0 shrink-0" title={`Growth: ${plant.growth_rate}`}>
                 <Activity className="w-3 h-3 text-[#0A2D5B] shrink-0" />
-                <span className="truncate max-w-[100px]">{plant.growth_rate}</span>
+                <span className="truncate max-w-[140px]">{plant.growth_rate}</span>
               </div>
             )}
           </div>
